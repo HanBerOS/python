@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Python 起步 · 讲解与练习</title>
+<title>Python 第 1–2 章 · 按课时讲解与练习</title>
 <style>
   :root{
     --ink:#141518;
@@ -62,7 +62,7 @@
   }
   .nav-btn:hover{background:#eceff2;color:var(--ink);}
   .nav-btn.on{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--ink);font-weight:600;}
-  .nav-btn .idx{width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e8ebee;color:var(--ink3);font-size:11px;}
+  .nav-btn .idx{min-width:19px;height:18px;flex:none;display:grid;place-items:center;padding:0 5px;border-radius:9px;background:#e8ebee;color:var(--ink3);font-size:10.5px;letter-spacing:.2px;}
   .nav-btn.on .idx{background:var(--accent);color:#fff;}
   .nav-btn .dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#ccd2d8;}
   .nav-btn .dot.g{background:var(--ok);}
@@ -251,7 +251,7 @@
 
 <div class="top">
   <div class="top-in">
-    <div class="brand">Python <span>起步</span><small>讲解 · 例题 · 练习 · 作业</small></div>
+    <div class="brand">Python <span>第 1–2 章</span><small>按教材课时 · 讲解 / 例题 / 练习</small></div>
     <div class="prog" id="prog"></div>
     <div class="top-right">
       <button class="pill" id="btnMenu" style="display:none">目录</button>
@@ -271,748 +271,3085 @@
 
 <script>
 const COURSE = {
-  units: [
+ "units": [
+  {
+   "name": "第 1 章 · 起步（教材 1.1–1.6）",
+   "lessons": [
     {
-      name: "一 · 第 1–2 章 精讲",
-      lessons: [
-        /* ---------------- L1 起步 ---------------- */
-        {
-          id: "L1", idx: 1,
-          title: "起步：装好环境，跑通第一个程序",
-          sub: "第 1 章 · 对应教材 1.1–1.6（此处只保留真正会考、会用的部分）",
-          points: [
-            { h: "1. 版本与命令", list: [
-              "只要装了 <b>Python 3.9 或更高</b>，书里所有代码都能跑（书里示例用 3.11）。",
-              "macOS / Linux 用 <code>python3</code> 启动；Windows 用 <code>python</code>。",
-              "macOS 上看到 <code>%</code> 或 <code>$</code> 开头是终端提示符，不是 Python 提示符。"
-            ]},
-            { h: "2. 终端会话（交互式解释器）", p: [
-              "输入 <code>python3</code> 回车，出现 <code>&gt;&gt;&gt;</code>，就进了 Python 交互式解释器：一行一行地算，马上出结果。",
-              "退出：<code>exit()</code>，或按 <code>Ctrl+D</code>（Windows 是 <code>Ctrl+Z</code> 再回车）。"
-            ], code: `<span class="out">&gt;&gt;&gt;</span> print("Hello Python interpreter!")
-Hello Python interpreter!` },
-            { h: "3. 第一个程序 hello_world.py", p: [
-              "在桌面建一个 <code>python_work</code> 文件夹放代码；文件名小写、用下划线，如 <code>hello_world.py</code>。",
-              "<code>.py</code> 这个扩展名告诉编辑器：这是 Python 程序，要用 Python 解释器去运行它。"
-            ], code: `print("Hello Python world!")` },
-            { h: "4. 在 VS Code 里运行", list: [
-              "先给 VS Code 装 <b>Python 扩展</b>（Microsoft 出品），否则没有补全、没有运行按钮。",
-              "菜单 <b>Run ▶ Run Without Debugging</b>，或按 <b>Ctrl+F5</b>；窗口底部会出现终端和输出。",
-              "保存文件的快捷键：Windows/Linux 是 <code>Ctrl+S</code>，macOS 是 <code>Command+S</code>。"
-            ]},
-            { h: "5. 从终端运行（考试常考的命令）", p: [
-              "<code>cd</code> 切换目录；<code>ls</code>（macOS/Linux）或 <code>dir</code>（Windows）列出当前目录的文件。",
-              "然后在文件所在目录执行 <code>python3 hello_world.py</code>（Windows：<code>python hello_world.py</code>）。"
-            ], code: `<span class="out">~/Desktop/python_work$</span> ls
-hello_world.py
-<span class="out">~/Desktop/python_work$</span> python3 hello_world.py
-Hello Python world!` },
-            { h: "6. 程序跑不起来，按这个顺序查", list: [
-              "逐个字符检查：print 首字母有没有大写？引号、括号有没有配对？",
-              "读 traceback：它会告诉你出错的文件、行号、错误类型。",
-              "离开电脑休息一会儿再看；实在不行删掉文件重写一遍。",
-              "让别人按同样步骤做一遍；查附录安装说明；问懂 Python 的人；上网搜报错原文。"
-            ]},
-            { h: "7. 语法高亮", p: [
-              "编辑器会把函数名、字符串、注释用不同颜色显示。如果整段代码颜色都不对，多半是<b>引号不匹配</b>——这是最好用的自查手段。"
-            ]}
-          ],
-          examples: [
-            { q: "在 macOS 终端里确认 Python 版本并退出解释器。",
-              code: `$ python3
-Python 3.11.0 (main, ...) [Clang 13.0.0] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
-<span class="out">&gt;&gt;&gt;</span> exit()`,
-              a: "<b>要点：</b>命令是 <code>python3</code>，不是 <code>python</code>；出现 <code>&gt;&gt;&gt;</code> 说明进了解释器；退出用 <code>exit()</code> 或 <code>Ctrl+D</code>。" },
-            { q: "程序报错时，先看哪一行？",
-              code: `Traceback (most recent call last):
-  File "hello_world.py", line 2, in &lt;module&gt;
-    print(mesage)
-NameError: name 'mesage' is not defined. Did you mean: 'message'?`,
-              a: "<b>从下往上看：</b>最后一行是错误类型（NameError）和解释器的猜测；倒数第二行是出错的代码；再往上是文件名和行号（line 2）。先修最后一行说的那个问题。" }
-          ],
-          items: [
-            { t:"single", stem:"书里要求的最低 Python 版本是多少？", opts:["Python 2.7","Python 3.6","Python 3.9","必须是 Python 3.11"], a:2,
-              ex:"教材明确写：只要安装 3.9 或更高版本，就能运行本书所有代码。3.11 只是编写时的最新版。" },
-            { t:"single", stem:"在 macOS 的终端里启动 Python 3 解释器，应该输入？", opts:["python","python3","py","python3.11.exe"], a:1,
-              ex:"macOS 里 python 可能指向过期的系统 Python 或根本不存在，必须用 python3；Windows 才用 python。" },
-            { t:"single", stem:"终端里出现 >>> 这个符号，说明？", opts:["程序崩溃了","正在等待输入文件名","已经进入 Python 交互式解释器","终端正在下载 Python"], a:2,
-              ex:">>> 是 Python 的交互式提示符，后面可以直接敲代码，回车立即执行并显示结果。" },
-            { t:"single", stem: "文件名的 .py 扩展名有什么用？", opts:["让文件变小","告诉编辑器和系统这是 Python 程序，用 Python 解释器运行","表示这是第 1 版文件","没有作用，随便写"], a:1,
-              ex:"教材原话：末尾的 .py 指出这是一个 Python 程序，因此编辑器将使用 Python 解释器来运行它。" },
-            { t:"single", stem:"关闭 Python 交互式解释器，下列哪种做法正确？", opts:["按 Ctrl+C","输入 exit() 或按 Ctrl+D","直接合上电脑","输入 quit Python"], a:1,
-              ex:"exit() 是官方写法；快捷键是 Ctrl+D（Windows 为 Ctrl+Z 再回车）。Ctrl+C 只是中断当前正在跑的程序。" },
-            { t:"single", stem:"在 macOS / Linux 终端里，列出当前目录下所有未隐藏文件的命令是？", opts:["dir","ls","cd","list"], a:1,
-              ex:"ls = list。Windows 的对应命令才是 dir。" },
-            { t:"single", stem:"在 Windows 命令提示符里查看当前目录有哪些文件，用哪个命令？", opts:["ls","dir","show","cd"], a:1,
-              ex:"课本 1.5.1：Windows 用 dir 显示当前目录中的所有文件。" },
-            { t:"single", stem:"要进入桌面的 python_work 文件夹，用哪个命令？", opts:["cd Desktop/python_work","ls Desktop/python_work","open Desktop","run python_work"], a:0,
-              ex:"cd = change directory，切换目录。Windows 写法是 cd Desktop\\python_work。" },
-            { t:"single", stem:"在 VS Code 里不调试、直接运行程序，菜单和快捷键是？", opts:["Run ▶ Start Debugging，F5","Run ▶ Run Without Debugging，Ctrl+F5","Terminal ▶ New Terminal，Ctrl+`","File ▶ Save，Ctrl+S"], a:1,
-              ex:"F5 是带调试运行；教材用的是 Run Without Debugging / Ctrl+F5，输出直接出现在底部终端。" },
-            { t:"judge", stem:"Python 2 和 Python 3 的启动命令完全一样，可以混用。", a:false,
-              ex:"必须区分：Python 3 用 python3（Windows 用 python，但要确认 PATH 指向 3.x）。教材反复提醒 macOS 把所有 python 换成 python3。" },
-            { t:"judge", stem:"只要装了 3.9 以上版本，书里所有代码都能运行。", a:true,
-              ex:"教材 1.1.1 明确写了这一点。" },
-            { t:"judge", stem:"没装 VS Code 就完全不能学 Python。", a:false,
-              ex:"VS Code 只是推荐。教材也说：如果你已装了别的编辑器并会配置它运行 Python，也可以用它。" },
-            { t:"judge", stem:"程序能跑起来，就不用管终端里那些警告和报错了。", a:false,
-              ex:"很多错误不阻止程序跑完，但会让结果不对。traceback 是排错最重要的线索。" },
-            { t:"fill", q:"执行 print(\"Hello Python world!\")，屏幕上输出：{}", a:["Hello Python world!"],
-              ex:"print 把括号里字符串的内容原样打印，引号本身不输出。" },
-            { t:"fill", q:"在 macOS 终端、已进入 hello_world.py 所在目录的情况下，运行这个程序的命令是：{}", a:["python3 hello_world.py"],
-              ex:"macOS/Linux 用 python3；Windows 用 python hello_world.py。" },
-            { t:"fill", q:"程序出错时，Python 解释器给出的那段“错误追溯记录”英文叫：{}", a:["traceback|Traceback"],
-              ex:"traceback 会指出出错的文件、行号、代码和错误类型，是排错第一入口。" },
-            { t:"fill", q:"交互式解释器里，退出命令是 {}（也可以按 Ctrl+D）。", a:["exit()|exit"],
-              ex:"exit() 后面那对括号不能省——它是一个函数调用。" },
-            { t:"fill", q:"教材建议把代码文件夹 python_work 放在{}上，后续步骤最省事。", a:["桌面|Desktop"],
-              ex:"教材原话：将它放在桌面上可更轻松地完成后续步骤。" },
-            { t:"fill", q:"Windows 安装 Python 时，必须勾选的复选框是 Add Python 3.x to {}。", a:["PATH|Path"],
-              ex:"勾了 PATH，才能在任意目录的终端里直接敲 python。" }
-          ]
-        },
-
-        /* ---------------- L2 变量 ---------------- */
-        {
-          id: "L2", idx: 2,
-          title: "变量：给值贴个标签",
-          sub: "第 2 章 · 2.2 变量（命名规则、NameError、变量是标签）",
-          points: [
-            { h: "1. 变量就是标签", p: [
-              "变量（variable）指向一个值（value）。准确说法不是“盒子”，而是<b>可以被赋值的标签</b>：<code>message = \"Hello\"</code> 把 <code>message</code> 这个标签贴到字符串上。",
-              "同一个变量可以反复改值，Python 永远记录<b>最新</b>那个值。"
-            ], code: `message = "Hello Python world!"
-print(message)
-message = "Hello Python Crash Course world!"
-print(message)
-<span class="out">Hello Python world!
-Hello Python Crash Course world!</span>` },
-            { h: "2. 命名的硬规则（违反就报错）", list: [
-              "只能包含<b>字母、数字、下划线</b>；",
-              "能以字母或下划线开头，<b>不能以数字开头</b>（<code>message_1</code> 行，<code>1_message</code> 不行）；",
-              "不能包含空格（<code>greeting message</code> 报错，要用 <code>greeting_message</code>）；",
-              "不能用 Python 关键字和函数名（<code>print</code>、<code>if</code>、<code>for</code> 不行）。"
-            ]},
-            { h: "3. 命名的软规则（违反不报错，但会被骂）", list: [
-              "简短又具有描述性：<code>name</code> 比 <code>n</code> 好，<code>student_name</code> 比 <code>s_n</code> 好；",
-              "慎用小写字母 <code>l</code> 和大写字母 <code>O</code>，容易看成 1 和 0；",
-              "现在统一用小写变量名（大写有特殊含义，后面讲常量时会用）。"
-            ]},
-            { h: "4. 命名错误 NameError", p: [
-              "两种原因：<b>用了还没赋值的变量</b>，或者<b>名字拼错了</b>。",
-              "Python 会给出 traceback，最后一行还会猜：<code>Did you mean: 'message'?</code>"
-            ], code: `Traceback (most recent call last):
-  File "hello_world.py", line 2, in &lt;module&gt;
-    print(mesage)
-NameError: name 'mesage' is not defined. Did you mean: 'message'?` },
-            { h: "5. 变量名区分大小写", p: [
-              "<code>Message</code>、<code>message</code>、<code>MESSAGE</code> 是三个不同的变量。写错一个字母就是 NameError。"
-            ]}
-          ],
-          examples: [
-            { q: "下面这段代码输出什么？如果把第三行的 message 改成 Message 会怎样？",
-              code: `message = "今天学变量"
-print(message)
-Message = "换个大小写"
-print(Message)`,
-              a: "输出两行：<code>今天学变量</code> 和 <code>换个大小写</code>。<b>它不是错</b>——Python 认为这是两个不同的变量。但这属于坏习惯，同一个人名不要用大小写区分。" },
-            { q: "找出这段代码的错误并说明报什么错。",
-              code: `mesage = "Hello"
-print(message)`,
-              a: "第一行赋值给 <code>mesage</code>（少一个 s），第二行却打印 <code>message</code> → <b>NameError: name 'message' is not defined</b>。变量名必须一字不差。" }
-          ],
-          items: [
-            { t:"single", stem:"下列变量名，哪个完全合法？", opts:["1_message","greeting message","student_name","print"], a:2,
-              ex:"1_message 以数字开头；greeting message 含空格；print 是内置函数名不能占用。student_name 符合所有规则。" },
-            { t:"single", stem:"变量名不能以什么开头？", opts:["下划线","字母","数字","中文"], a:2,
-              ex:"教材原话：变量名能以字母或下划线打头，但不能以数字打头。" },
-            { t:"judge", stem:"在 Python 3 里，变量名可以用中文字符，但教材不推荐这么做。", a:true,
-              ex:"教材脚注：Python 3 的变量名还支持其他 Unicode 字符（中文字符也行），但不推荐。" },
-            { t:"single", stem:"为什么不能把变量命名为 print？", opts:["print 太长","print 是 Python 留作特殊用途的函数名","print 里没有元音","print 必须以大写开头"], a:1,
-              ex:"教材 2.2.1：不要将 Python 关键字和函数名用作变量名，因为 print 被 Python 留作特殊用途。" },
-            { t:"single", stem:"出现 NameError，最可能的两个原因是？", opts:["没装 Python / 电脑太慢","变量没赋值就用 / 变量名拼错了","引号用了中文 / 文件没保存","缩进多了 / 括号少了"], a:1,
-              ex:"教材：名称错误通常意味着两种情况——使用前忘记赋值，或者输入变量名时拼写不正确。" },
-            { t:"single", stem:"Python 中“变量”最准确的理解是？", opts:["装值的盒子","一个可以被赋值的标签，指向某个值","一段内存地址的编号","只能存数字的容器"], a:1,
-              ex:"教材 2.2.3 专门纠正了“盒子”这个说法：变量是标签，指向特定的值。" },
-            { t:"judge", stem:"Python 的变量名区分大小写。", a:true,
-              ex:"message、Message、MESSAGE 是三个不同变量，写错大小写一样报 NameError。" },
-            { t:"judge", stem:"变量必须先声明类型（比如 int message）才能赋值。", a:false,
-              ex:"Python 是动态类型，直接 message = \"Hello\" 就行，不需要声明类型。" },
-            { t:"judge", stem:"为了让代码简洁，变量名越短越好，比如都用 a、b、c。", a:false,
-              ex:"教材要求简短<b>且具有描述性</b>。name 比 n 好，student_name 比 s_n 好。" },
-            { t:"judge", stem:"用 l 和 O 做变量名是个好主意，因为写得快。", a:false,
-              ex:"教材明确提醒慎用小写 l 和大写 O，它们容易和数字 1、0 混淆。" },
-            { t:"single", stem:"变量 message_1 合法吗？", opts:["合法，字母加下划线加数字","不合法，含数字","不合法，含下划线","不合法，太长"], a:0,
-              ex:"数字不能开头，但可以出现在中间或结尾。message_1 完全合法。" },
-            { t:"single", stem:"下列哪个会直接导致语法错误？", opts:["greeting_message","message_1","greeting message","Message"], a:2,
-              ex:"变量名不能包含空格，greeting message 会被理解成两个词。" },
-            { t:"single", stem:"把 x、y、z 三个变量在同一行都赋值为 0，写法是？", opts:["x = y = z = 0,0,0","x, y, z = 0, 0, 0","x y z = 0","x=0; y=0; z=0 不行"], a:1,
-              ex:"2.4.5：用逗号分隔变量名，也用逗号分隔值，按顺序一一对应。" },
-            { t:"fill", q:"执行 message = \"Hello\"; print(message)，输出：{}", a:["Hello"],
-              ex:"print 打印的是变量指向的值，不是变量名。" },
-            { t:"fill", q:"执行下面两行后，屏幕上一共输出 {} 行。\nmessage = \"A\"\nmessage = \"B\"\nprint(message)", a:["1|一"],
-              ex:"变量被重新赋值，只保留最新值，所以只打印 B 一行。" },
-            { t:"fill", q:"变量名由字母、数字和{}组成。", a:["下划线|_"],
-              ex:"教材三条硬规则的第一条。" },
-            { t:"fill", q:"赋值用的符号是：{}（不是数学里的等于）。", a:["="],
-              ex:"= 是赋值，把右边的值贴到左边的标签上；判断相等要用 ==" },
-            { t:"fill", q:"traceback 里 “Did you mean: 'message'?” 是 Python 在{}你可能想用的变量名。", a:["猜测|提示|猜"],
-              ex:"解释器发现有个名字很像，就顺便提示你，这是近几年版本新增的贴心功能。" },
-            { t:"fill", q:"变量名应既简短又具有{}。", a:["描述性|描述"],
-              ex:"教材原话：变量名应既简短又具有描述性。" }
-          ]
-        },
-
-        /* ---------------- L3 字符串（上） ---------------- */
-        {
-          id: "L3", idx: 3,
-          title: "字符串（一）：大小写、拼接、空白",
-          sub: "第 2 章 · 2.3.1–2.3.3（title / upper / lower / f 字符串 / \\t \\n）",
-          points: [
-            { h: "1. 字符串就是一系列字符", p: [
-              "用引号引起来的就是字符串，单引号、双引号都行，两边必须配对。",
-              "灵活性：字符串里要出现引号或撇号时，外层换另一种引号即可。"
-            ], code: `"This is a string."
-'This is also a string.'
-"I told my friend, 'Python is my favorite language!'"` },
-            { h: "2. 方法：对数据做的操作", p: [
-              "写法是 <code>变量.方法名()</code>，那个<b>句点</b>表示“对前面的数据做这个操作”。括号里放方法需要的额外信息，不需要就空着。"
-            ], code: `name = "ada lovelace"
-print(name.title())    <span class="out"># 每个单词首字母大写 → Ada Lovelace</span>
-print(name.upper())    <span class="out"># 全大写 → ADA LOVELACE</span>
-print(name.lower())    <span class="out"># 全小写 → ada lovelace</span>` },
-            { h: "3. f 字符串：把变量塞进句子里", p: [
-              "在<b>左引号前面</b>加一个 <code>f</code>，再把变量放进<b>花括号</b>，Python 显示时会把变量替换成它的值。",
-              "f 是 format（设置格式）的缩写。花括号里还可以直接调用方法，例如 <code>{full_name.title()}</code>。"
-            ], code: `first_name = "ada"
-last_name = "lovelace"
-full_name = f"{first_name} {last_name}"
-print(f"Hello, {full_name.title()}!")
-<span class="out">Hello, Ada Lovelace!</span>` },
-            { h: "4. 用 \\t 和 \\n 排版", p: [
-              "<code>\\t</code> 是制表符（相当于按一下 Tab），<code>\\n</code> 是换行符。它们可以写在同一个字符串里。",
-              "注意：这两个是<b>字符组合</b>，要写在引号内。"
-            ], code: `print("Languages:\\n\\tPython\\n\\tC\\n\\tJavaScript")
-<span class="out">Languages:
-        Python
-        C
-        JavaScript</span>` },
-            { h: "5. 三个易混点", list: [
-              "方法返回<b>新字符串</b>，不会偷偷改掉原变量；",
-              "字符串里的空格是内容的一部分，\"python\" 和 \"python \" 不是同一个字符串；",
-              "引号不配对 → SyntaxError，编辑器语法高亮会先把颜色变得不正常。"
-            ]}
-          ],
-          examples: [
-            { q: "输入姓名后，输出“Ada Lovelace”这种首字母大写形式。",
-              code: `name = "ada lovelace"
-print(name.title())`,
-              a: "<b>输出：</b>Ada Lovelace。<code>title()</code> 把每个单词的首字母改为大写、其余改小写。" },
-            { q: "用 f 字符串拼一句问候语，姓名要首字母大写。",
-              code: `first = "ada"
-last = "lovelace"
-full = f"{first} {last}"
-print(f"Hello, {full.title()}!")`,
-              a: "<b>输出：</b>Hello, Ada Lovelace! 注意 f 必须紧贴左引号，花括号里可以写方法调用。" }
-          ],
-          items: [
-            { t:"single", stem:"Python 里“字符串”指的是？", opts:["一系列字符","一串数字","一个变量名","一段注释"], a:0,
-              ex:"教材定义：字符串（string）就是一系列字符，用引号引起。" },
-            { t:"judge", stem:"Python 的字符串只能用双引号，单引号会报错。", a:false,
-              ex:"单引号、双引号都合法，只要前后配对。两者交替使用还能方便地在字符串里放引号。" },
-            { t:"single", stem:"调用方法时，变量名和方法名之间用什么符号？", opts:["逗号 ,","句点 .","加号 +","冒号 :"], a:1,
-              ex:"name.title() 里的句点让 Python 对 name 执行 title() 指定的操作。" },
-            { t:"single", stem:"f 字符串里的 f 表示什么？", opts:["float（浮点数）","format（设置格式）","function（函数）","file（文件）"], a:1,
-              ex:"教材：f 是 format 的简写，因为 Python 通过把花括号里的变量替换成值来设置字符串格式。" },
-            { t:"single", stem:"下面哪个是正确的 f 字符串写法？", opts:["f\"Hello, {name}!\"","\"f Hello, {name}!\"","f\"Hello, name!\"","\"Hello, {name}!\"f"], a:0,
-              ex:"f 要紧贴在左引号前面，变量放在花括号里。" },
-            { t:"single", stem:"name = \"ada lovelace\"，name.title() 的结果是？", opts:["ada lovelace","ADA LOVELACE","Ada Lovelace","Ada lovelace"], a:2,
-              ex:"title() 把每个单词首字母大写、其余字母小写，两个单词都处理。" },
-            { t:"single", stem:"想把用户输入的名字统一转成小写再存储，用哪个方法？", opts:["title()","upper()","lower()","strip()"], a:2,
-              ex:"教材：用户通常不会按你期望的大小写输入，所以先 lower() 存起来，显示时再转成合适的形式。" },
-            { t:"single", stem:"print(\"Languages:\\nPython\\nC\") 会输出几行？", opts:["1 行","2 行","3 行","4 行"], a:2,
-              ex:"两个 \\n 把字符串分成三段：Languages、Python、C，共 3 行。" },
-            { t:"single", stem:"\\t 在字符串里表示？", opts:["换行符","制表符","退格","回车"], a:1,
-              ex:"\\t = tab 制表符，\\n = newline 换行符。" },
-            { t:"single", stem:"关于方法，下列说法正确的是？", opts:["调用方法会直接修改原变量","方法返回一个新字符串，原变量不变","方法必须传参数","方法只能用大写字母"], a:1,
-              ex:"字符串是不可变类型，title()/upper() 等只是返回新字符串；想保留结果必须重新赋值。" },
-            { t:"judge", stem:"字符串 \"python\" 和 \"python \"（末尾有空格）是两个不同的字符串。", a:true,
-              ex:"空格是字符串内容的一部分，比较时会被判定为不同——这正是登录校验容易踩的坑。" },
-            { t:"judge", stem:"变量名 name 和字符串 \"name\" 是一回事。", a:false,
-              ex:"name 是变量名，\"name\" 是一个由 4 个字符组成的字符串，完全不同的东西。" },
-            { t:"judge", stem:"f\"{x}\" 里的花括号可以写表达式，例如 {x.title()}。", a:true,
-              ex:"教材示例就是 f\"Hello, {full_name.title()}!\"，花括号里可以调用方法。" },
-            { t:"fill", q:"\"ada lovelace\".title() 的结果是：{}", a:["Ada Lovelace"],
-              ex:"首字母大写、其余小写。" },
-            { t:"fill", q:"\"Ada Lovelace\".upper() 的结果是：{}", a:["ADA LOVELACE"],
-              ex:"upper 全大写。" },
-            { t:"fill", q:"\"ADA LOVELACE\".lower() 的结果是：{}", a:["ada lovelace"],
-              ex:"lower 全小写。" },
-            { t:"fill", q:"要拼出 Hello, Ada Lovelace! 且姓名已存在变量 full_name，代码是 print(f\"Hello, {}!\")", a:["{full_name.title()}|{full_name}"],
-              ex:"花括号里放变量，还可以接 .title() 调整大小写。" },
-            { t:"fill", q:"字符串里的换行符写作 {}，制表符写作 \\t。", a:["\\n|\\\\n"],
-              ex:"\\n = newline 换行；\\t = tab 制表符。注意是反斜杠加字母。" },
-            { t:"fill", q:"把变量值插入字符串的写法叫 {} 字符串。", a:["f"],
-              ex:"f 字符串（f-string），Python 3.6 之后的主流写法。" }
-          ]
-        },
-
-        /* ---------------- L4 字符串（下） ---------------- */
-        {
-          id: "L4", idx: 4,
-          title: "字符串（二）：删空白、删前后缀、引号陷阱",
-          sub: "第 2 章 · 2.3.4–2.3.6（strip 系列 / removeprefix / SyntaxError）",
-          points: [
-            { h: "1. 删除空白：rstrip / lstrip / strip", p: [
-              "<code>rstrip()</code> 删右端空白，<code>lstrip()</code> 删左端，<code>strip()</code> 两端都删。"
-            ], code: `favorite_language = " python "
-favorite_language.rstrip()   <span class="out">→ " python"</span>
-favorite_language.lstrip()   <span class="out">→ "python "</span>
-favorite_language.strip()    <span class="out">→ "python"</span>` },
-            { h: "2. 关键：删除只是临时的", p: [
-              "这些方法<b>不会改变原变量</b>。要永久删除，必须把结果重新赋回去："
-            ], code: `favorite_language = favorite_language.strip()`,
-            },
-            { h: "3. 删除前缀 / 后缀", p: [
-              "<code>removeprefix()</code> 删掉开头指定的内容，<code>removesuffix()</code> 删掉结尾指定的内容；同样不改变原字符串。",
-              "典型用途：把 <code>https://</code> 去掉只看域名，把 <code>.txt</code> 去掉只看文件名。"
-            ], code: `url = "https://nostarch.com"
-url.removeprefix("https://")        <span class="out">→ "nostarch.com"</span>
-
-filename = "python_notes.txt"
-filename.removesuffix(".txt")       <span class="out">→ "python_notes"</span>` },
-            { h: "4. 引号陷阱：单引号里出现撇号", p: [
-              "Python 从第一个单引号读到下一个单引号就认为字符串结束了，中间的撇号会把它截断 → <b>SyntaxError: unterminated string literal</b>（字符串没有正确结束）。"
-            ], code: `message = 'One of Python's strengths is its diverse community.'
-<span class="out">SyntaxError: unterminated string literal (detected at line 1)</span>
-<span class="out"># 正确写法：外层用双引号</span>
-message = "One of Python's strengths is its diverse community."` },
-            { h: "5. 为什么要清理输入", p: [
-              "用户输入常常带多余空格。存进数据库前不清洗，之后比较用户名就会莫名其妙不相等。实际程序里 strip 最常见的用途就是这一步。"
-            ]}
-          ],
-          examples: [
-            { q: "下面三行分别输出什么？为什么最后一行还是带空格？",
-              code: `lang = " python "
-print(lang.rstrip())
-print(lang)
-print(lang.strip())`,
-              a: "输出依次是 <code>\" python\"</code>、<code>\" python \"</code>、<code>\"python\"</code>。<b>第二行证明原变量没变</b>——rstrip 只返回了新字符串，没赋回去。" },
-            { q: "去掉文件名 python_notes.txt 的扩展名。",
-              code: `filename = "python_notes.txt"
-print(filename.removesuffix(".txt"))`,
-              a: "<b>输出：</b>python_notes。注意括号里要把点一起写上，只写 txt 是删不掉的。" }
-          ],
-          items: [
-            { t:"single", stem:"要删除字符串右端的空白，用哪个方法？", opts:["lstrip()","rstrip()","strip()","removeprefix()"], a:1,
-              ex:"r = right，rstrip 删右端；lstrip 删左端；strip 两端都删。" },
-            { t:"single", stem:"字符串两端都有空白，想一次全删掉，用？", opts:["strip()","rstrip()","lstrip()","title()"], a:0,
-              ex:"strip() 同时删除两端空白，是最常用的一种。" },
-            { t:"single", stem:"rstrip() 之后，原变量 favorite_language 的值会怎样？", opts:["永久去掉右端空格","保持不变，只是返回了新字符串","变成空字符串","报错"], a:1,
-              ex:"教材专门强调：这种删除只是暂时的，再次询问变量，字符串还是原样。" },
-            { t:"single", stem:"要永久删除变量里的空白，正确做法是？", opts:["直接调用 lang.strip() 就行","lang = lang.strip()","strip(lang)","lang.strip() = lang"], a:1,
-              ex:"必须把方法的返回值重新赋给变量，才能覆盖旧值。" },
-            { t:"single", stem:"\"https://nostarch.com\".removeprefix(\"https://\") 的结果是？", opts:["nostarch.com","https://nostarch","https:/nostarch.com","报错"], a:0,
-              ex:"removeprefix 删掉开头匹配的那一段，剩下域名。" },
-            { t:"single", stem:"要删掉文件名末尾的 .txt，用哪个方法？", opts:["removeprefix()","removesuffix()","rstrip()","strip()"], a:1,
-              ex:"后缀用 removesuffix；参数要把 \".txt\" 整个写进去。" },
-            { t:"single", stem:"message = 'One of Python's strengths is its diverse community.' 会报什么错？", opts:["NameError","SyntaxError: unterminated string literal","IndentationError","TypeError"], a:1,
-              ex:"撇号被当成字符串的结束引号，后面的内容变成了非法代码 → 字符串未结束的语法错误。" },
-            { t:"single", stem:"上面那行的正确写法是？", opts:["外层改成双引号","把撇号删掉","在撇号前加 #","把字符串拆成两行"], a:0,
-              ex:"外层用双引号，里面的撇号就是普通字符：\"One of Python's strengths...\"。" },
-            { t:"single", stem:"实际程序里，strip 最常用于什么场景？", opts:["加密密码","存储用户输入前清理多余空白","把数字转成字符串","生成随机字符串"], a:1,
-              ex:"教材：这些函数最常用于在存储用户输入前对其进行清理。" },
-            { t:"single", stem:"两个看起来一样的用户名登录失败，最可能的原因是？", opts:["密码太长","其中一个带看不见的空格","Python 版本不对","变量名拼错"], a:1,
-              ex:"\"python\" 和 \"python \" 比较不相等，多余空格会导致登录校验失败。" },
-            { t:"judge", stem:"lstrip() 只删除左端空白。", a:true,
-              ex:"l = left，rstrip 删右，strip 两端。" },
-            { t:"judge", stem:"removeprefix() 会直接改掉原字符串。", a:false,
-              ex:"和 strip 一样，它返回新字符串，要保留结果必须重新赋值。" },
-            { t:"judge", stem:"语法错误是最具体、最容易定位的错误类型。", a:false,
-              ex:"教材原话：语法错误也是最不具体的错误类型，因此可能难以找出并修复。" },
-            { t:"fill", q:"删除字符串左端空白的方法是 {}()。", a:["lstrip"],
-              ex:"左 = left → lstrip。" },
-            { t:"fill", q:"\" python \".strip() 的结果是：{}", a:["python"],
-              ex:"两端空白都去掉，只剩 python。" },
-            { t:"fill", q:"filename = \"python_notes.txt\"，filename.removesuffix(\".txt\") 的结果是：{}", a:["python_notes"],
-              ex:"只删后缀 .txt。" },
-            { t:"fill", q:"删除字符串开头指定内容的方法名是 {}()。", a:["removeprefix"],
-              ex:"remove + prefix（前缀）。" },
-            { t:"fill", q:"把 lang 的空白永久去掉，代码是 lang = lang.{}()", a:["strip"],
-              ex:"两端都要删，用 strip；只删一端就用 rstrip/lstrip。" }
-          ]
-        },
-
-        /* ---------------- L5 数 ---------------- */
-        {
-          id: "L5", idx: 5,
-          title: "数：整数、浮点数、运算顺序",
-          sub: "第 2 章 · 2.4 数（** / 浮点误差 / 下划线 / 多变量赋值 / 常量）",
-          points: [
-            { h: "1. 整数四则与乘方", p: [
-              "加 <code>+</code>、减 <code>-</code>、乘 <code>*</code>、除 <code>/</code>；乘方用<b>两个星号</b> <code>**</code>。"
-            ], code: `2 + 3      <span class="out">→ 5</span>
-3 - 2      <span class="out">→ 1</span>
-2 * 3      <span class="out">→ 6</span>
-3 / 2      <span class="out">→ 1.5</span>
-3 ** 2     <span class="out">→ 9</span>
-10 ** 6    <span class="out">→ 1000000</span>` },
-            { h: "2. 运算顺序与括号", p: [
-              "先乘方，再乘除，最后加减；同级从左到右。<b>括号能强行改顺序</b>，而且让代码更好读。"
-            ], code: `2 + 3 * 4      <span class="out">→ 14</span>
-(2 + 3) * 4    <span class="out">→ 20</span>` },
-            { h: "3. 浮点数：带小数点的数", p: [
-              "有小数位就可能出现“多余的小数位数”，这是计算机内部表示方式决定的，<b>所有编程语言都有</b>。"
-            ], code: `0.2 + 0.1   <span class="out">→ 0.30000000000000004</span>
-3 * 0.1     <span class="out">→ 0.30000000000000004</span>
-0.1 + 0.1   <span class="out">→ 0.2</span>` },
-            { h: "4. 除法永远得到浮点数", p: [
-              "<code>4 / 2</code> 的结果是 <code>2.0</code> 而不是 <code>2</code>；整数和浮点混算，结果也是浮点：<code>1 + 2.0 → 3.0</code>，<code>2 * 3.0 → 6.0</code>。"
-            ]},
-            { h: "5. 大数字用下划线分组", p: [
-              "<code>14_000_000_000</code> 只是为了好读，Python 存储时忽略下划线，打印出来是 <code>14000000000</code>；<code>1000</code> 和 <code>1_000</code> 完全等价。整数、浮点都能用。"
-            ]},
-            { h: "6. 一行给多个变量赋值 & 常量", p: [
-              "<code>x, y, z = 0, 0, 0</code> 按顺序一一对应，变量个数和值的个数要相同。",
-              "Python <b>没有内置常量类型</b>，约定用全大写表示“别改它”：<code>MAX_CONNECTIONS = 5000</code>。"
-            ]}
-          ],
-          examples: [
-            { q: "不写代码，算出结果：3 ** 2 + 2 * 3、(3 + 2) * 3、4 / 2、1 + 2.0。",
-              a: "<code>3**2 = 9</code>，<code>2*3 = 6</code> → <b>15</b>；<code>(3+2)*3 = 15</code>（这题故意一样，考你有没有先算括号）；<code>4/2 = 2.0</code>；<code>1+2.0 = 3.0</code>。" },
-            { q: "为什么 0.2 + 0.1 不等于 0.3？",
-              a: "计算机用二进制表示小数，0.1 和 0.2 都存不下精确值，相加后误差累积成 <code>0.30000000000000004</code>。<b>这不是 Python 的 bug</b>，教材说所有编程语言都这样，暂时忽略多余小数位即可。" }
-          ],
-          items: [
-            { t:"single", stem:"Python 里表示乘方的运算符是？", opts:["^","**","//","%%"], a:1,
-              ex:"两个星号 ** 才是乘方。^ 在 Python 里是按位异或，别用错。" },
-            { t:"single", stem:"4 / 2 的结果是？", opts:["2","2.0","0","4"], a:1,
-              ex:"教材明确：将任意两个数相除，结果总是浮点数，即便能整除。" },
-            { t:"single", stem:"0.2 + 0.1 的输出是？", opts:["0.3","0.30000000000000004","0.30","报错"], a:1,
-              ex:"这是经典的浮点数精度问题，教材原文给的输出就是 0.30000000000000004。" },
-            { t:"single", stem:"2 + 3 * 4 等于多少？", opts:["20","14","24","9"], a:1,
-              ex:"先乘后加：3*4=12，再加 2 得 14。" },
-            { t:"single", stem:"(2 + 3) * 4 等于多少？", opts:["14","20","24","9"], a:1,
-              ex:"括号优先：5*4=20。" },
-            { t:"single", stem:"1 + 2.0 的结果是？", opts:["3","3.0","1.2","报错"], a:1,
-              ex:"只要有一个操作数是浮点数，结果就是浮点数。" },
-            { t:"single", stem:"关于 14_000_000_000 这种写法，正确的是？", opts:["会改变数值大小","只是方便阅读，Python 忽略下划线","只能用于浮点数","会报语法错误"], a:1,
-              ex:"教材：Python 存储时会忽略下划线，1000 与 1_000 没什么不同。" },
-            { t:"single", stem:"Python 里怎么表示“常量”？", opts:["用 const 关键字","用 final 关键字","把变量名全部大写，作为约定","Python 不支持常量，所以没法表示"], a:2,
-              ex:"Python 没有内置常量类型，程序员用全大写字母指出“这个值应始终不变”。" },
-            { t:"single", stem:"x, y, z = 0, 0, 0 这句话的意思是？", opts:["只给 x 赋值，yz 为 0","三个变量都赋值为 0","语法错误","把 0,0,0 存成一个列表"], a:1,
-              ex:"按顺序一一对应赋值，三个变量都是 0。" },
-            { t:"single", stem:"下列哪个是浮点数？", opts:["3","-7","3.14","0"], a:2,
-              ex:"带小数点的数是浮点数（float）。" },
-            { t:"judge", stem:"所有编程语言都存在浮点数算不准的问题。", a:true,
-              ex:"教材原话：所有编程语言都存在这种问题，没有什么可担心。" },
-            { t:"judge", stem:"2 * 3.0 的结果是整数 6。", a:false,
-              ex:"有一个操作数是浮点，结果就是浮点：6.0。" },
-            { t:"judge", stem:"在表达式里多加空格会影响计算结果。", a:false,
-              ex:"教材：空格不影响 Python 计算表达式的方式，只是为了让人读得清楚。" },
-            { t:"judge", stem:"1_000 和 1000 在 Python 里是同一个值。", a:true,
-              ex:"下划线只是分组符号，存储时被忽略。" },
-            { t:"fill", q:"3 ** 3 的结果是：{}", a:["27"],
-              ex:"3 的三次方 = 27。" },
-            { t:"fill", q:"10 ** 6 的结果是：{}", a:["1000000"],
-              ex:"10 的 6 次方，1 后面 6 个 0。" },
-            { t:"fill", q:"3 / 2 的结果是：{}", a:["1.5"],
-              ex:"除法结果一定是浮点数。" },
-            { t:"fill", q:"6 / 3 的结果是：{}", a:["2.0"],
-              ex:"能整除也照样是浮点，写成 2.0 而不是 2。" },
-            { t:"fill", q:"3 * 0.1 的结果是：{}", a:["0.30000000000000004"],
-              ex:"与 0.2+0.1 一样，浮点误差。" },
-            { t:"fill", q:"执行 print(14_000_000_000)，输出是：{}", a:["14000000000"],
-              ex:"下划线不会被打印出来。" },
-            { t:"fill", q:"把 x、y、z 都赋成 0，一行代码是 x, y, z = {}。", a:["0, 0, 0|0,0,0"],
-              ex:"值的个数要与变量个数相同，用逗号隔开。" },
-            { t:"fill", q:"表示“最大连接数”的常量，按 Python 约定应写成 {} = 5000。", a:["MAX_CONNECTIONS"],
-              ex:"常量名全大写，单词间用下划线。" }
-          ]
-        },
-
-        /* ---------------- L6 注释与禅 ---------------- */
-        {
-          id: "L6", idx: 6,
-          title: "注释与 Python 之禅",
-          sub: "第 2 章 · 2.5–2.7（# 注释 / import this / 本章小结）",
-          points: [
-            { h: "1. 注释怎么写", p: [
-              "用 <code>#</code> 开头，<b>井号后面的内容全部被解释器忽略</b>，不影响运行速度。"
-            ], code: `# 向大家问好
-print("Hello Python people!")` },
-            { h: "2. 注释写什么", p: [
-              "注释要说明代码<b>做什么</b>、<b>怎么做</b>。当时你什么都记得，三个月后什么都不记得。",
-              "不确定要不要写，就问自己：在找到这个方案之前，我是不是试过别的方案？是，就写下来。",
-              "文件开头可以写：姓名、日期、一句话说明程序功能。"
-            ]},
-            { h: "3. Python 之禅（import this）", p: [
-              "在解释器里执行 <code>import this</code>，会打印 Tim Peters 写的《Python 之禅》。教材挑了 6 条："
-            ], list: [
-              "<b>Beautiful is better than ugly.</b> 漂亮优于丑陋——好的方案应当优雅。",
-              "<b>Simple is better than complex.</b> 简单优于复杂——两个都能用，选简单的。",
-              "<b>Complex is better than complicated.</b> 复杂优于杂乱——问题本身复杂时，选最简单的可行解。",
-              "<b>Readability counts.</b> 可读性很重要——复杂代码一定要写注释。",
-              "<b>There should be one obvious way to do it.</b> 同一问题，大家的解法应大致相同。",
-              "<b>Now is better than never.</b> 现在做优于不做——先写出能跑的代码，再改进。"
-            ]},
-            { h: "4. 本章小结", p: [
-              "会建环境、会跑程序；会用变量和描述性命名、看得懂 NameError；会用 title/upper/lower、f 字符串、\\t \\n、strip 系列、removeprefix；会用整数浮点和 **；会写注释，并接受“尽量简单”的理念。"
-            ]}
-          ],
-          examples: [
-            { q: "下面这段代码会输出什么？注释会不会被执行？",
-              code: `# 这是注释，不会执行
-print("Hello")  # 这也是注释
-# print("这行被注释掉了")`,
-              a: "只输出 <code>Hello</code> 一行。三处 <code>#</code> 后的内容都被忽略，包括第三行整条 print。" },
-            { q: "“Simple is better than complex”在实际写代码时怎么用？",
-              a: "如果两个方案都能解决问题，一个简单一个复杂，<b>选简单的</b>。简单的代码更好维护，别人（包括三个月后的你）更容易改。" }
-          ],
-          items: [
-            { t:"single", stem:"Python 的注释用什么符号开头？", opts:["//","#","--","/*"], a:1,
-              ex:"# 是 Python 的注释符；// 是 C/Java 的风格，在 Python 里是整除运算符。" },
-            { t:"single", stem:"注释对程序运行的影响是？", opts:["会让程序变慢","完全被解释器忽略，不影响运行","会让程序报错","只在调试时生效"], a:1,
-              ex:"井号后面的内容解释器直接跳过，既不执行也不占运行时间。" },
-            { t:"single", stem:"编写注释的主要目的是？", opts:["让代码看起来更长","说明代码做什么、怎么做","通过老师检查","替代变量名"], a:1,
-              ex:"教材 2.5.2：阐述代码要做什么，以及是如何做的。" },
-            { t:"single", stem:"查看《Python 之禅》的命令是？", opts:["import zen","import this","print(this)","from python import zen"], a:1,
-              ex:"在解释器里执行 import this，会打印整篇禅。" },
-            { t:"single", stem:"“Beautiful is better than ugly.” 的意思是？", opts:["漂亮的人比丑的人强","代码应写得优雅漂亮，好的方案令人心生敬意","界面要好看","丑的代码必须删除"], a:1,
-              ex:"教材解释：设计良好、高效而漂亮的解决方案会让程序员心生敬意。" },
-            { t:"single", stem:"“Simple is better than complex.” 的意思是？", opts:["简单方案永远正确","两个方案都可行时，选简单的那个","复杂问题不用管","不要写复杂代码"], a:1,
-              ex:"简单方案更容易维护，也更容易被改进。" },
-            { t:"single", stem:"“Readability counts.” 要求你？", opts:["代码要写得短","复杂代码必须写有益的注释，让代码易于理解","变量名尽量短","把代码打印出来读"], a:1,
-              ex:"可读性很重要：项目涉及复杂代码时，一定要写注释。" },
-            { t:"single", stem:"“Now is better than never.” 强调的是？", opts:["今天必须写完","不要追求完美，先写出能跑的代码再改进","永远不要推迟","现在学比以后学好"], a:1,
-              ex:"教材：不要企图编写完美无缺的代码，先写行之有效的，再决定改进还是换方向。" },
-            { t:"judge", stem:"程序很简单，就完全不需要写注释。", a:false,
-              ex:"教材建议从现在开始养成写注释的习惯；太简单就在开头写姓名、日期和功能。" },
-            { t:"judge", stem:"《Python 之禅》是 Tim Peters 写的。", a:true,
-              ex:"教材原文：Python 社区的理念都包含在 Tim Peters 撰写的“Python 之禅”中。" },
-            { t:"judge", stem:"为了让程序更快，应该把注释都删掉。", a:false,
-              ex:"注释被解释器忽略，不影响运行速度。删注释只会让以后维护更痛苦。" },
-            { t:"fill", q:"Python 的注释符号是：{}", a:["#|＃"],
-              ex:"井号，全角半角都行（但代码里建议半角）。" },
-            { t:"fill", q:"文件开头的一段注释，通常写作者姓名、日期和程序的{}。", a:["功能|用途"],
-              ex:"教材练习 2.11 的建议。" },
-            { t:"fill", q:"在解释器里执行 {} 可以查看 Python 之禅。", a:["import this"],
-              ex:"两条单词，中间一个空格。" }
-          ]
-        },
-
-        /* ---------------- HW1 ---------------- */
-        {
-          id: "HW1", idx: "A",
-          title: "作业 A · 起步与变量",
-          sub: "对应教材练习 1.1–1.3、2.1–2.2，共 13 题（含 3 道编程题）",
-          points: [
-            { h: "写之前", list: [
-              "每道编程题都单独建一个 <code>.py</code> 文件，文件名用小写加下划线，例如 <code>simple_message.py</code>。",
-              "写完先自己跑一遍，看输出对不对；不对就读 traceback，从最后一行看起。",
-              "编程题不自动批改，写完点“看参考写法”对照，再点“我写出来了”。"
-            ]}
-          ],
-          items: [
-            { t:"single", stem:"下面哪个文件名最符合教材的命名约定？", opts:["SimpleMessage.py","simple message.py","simple_message.py","1_simple.py"], a:2,
-              ex:"小写字母 + 下划线，不用空格、不以数字开头。" },
-            { t:"single", stem:"程序输出 Hello Python world!，但你看到的是 Hello python world!，最可能的原因是？", opts:["Python 版本太旧","字符串里大小写写错了","没装 VS Code","print 拼错了"], a:1,
-              ex:"Python 不会自动改大小写，输出与字符串内容完全一致。" },
-            { t:"single", stem:"执行时出现 “python: command not found”（或“不是内部或外部命令”），说明？", opts:["代码写错了","Python 没安装，或安装时没加入 PATH","文件没保存","引号不配对"], a:1,
-              ex:"这是环境问题，不是代码问题。Windows 安装时忘记勾 Add Python to PATH 最常见。" },
-            { t:"single", stem:"程序能运行但没有任何输出，先检查什么？", opts:["显卡驱动","print 有没有写、括号和引号是否完整","显示器亮度","Python 许可证"], a:1,
-              ex:"先确认真的有 print 语句，且括号、引号配对，代码没有缩进到不该缩进的地方。" },
-            { t:"judge", stem:"一个 .py 文件里只能有一条 print 语句。", a:false,
-              ex:"可以有任意多条，按从上到下的顺序依次执行。" },
-            { t:"judge", stem:"运行程序报错时，先改代码再读报错信息，效率更高。", a:false,
-              ex:"先读 traceback：它会说出错的行号和错误类型，能省掉大量瞎猜。" },
-            { t:"fill", q:"执行 print(\"Hello Python world!\") 的输出是：{}", a:["Hello Python world!"],
-              ex:"原样输出字符串内容，不含引号。" },
-            { t:"fill", q:"message = \"你好，Python\"；print(message) 的输出是：{}", a:["你好，Python|你好,Python"],
-              ex:"print 打印变量指向的值。" },
-            { t:"fill", q:"程序里想把一句话打印两次，最直接的办法是写两条 {} 语句。", a:["print|print()"],
-              ex:"也可以写循环，但这一章还没学，两条 print 最简单。" },
-            { t:"fill", q:"Python 交互式解释器的提示符是三个{}符号。", a:[">|＞"],
-              ex:"&gt;&gt;&gt;，也就是三个大于号。" },
-            { t:"code", q:"练习 2.1 简单消息：把一条消息赋给变量 message，并打印出来。",
-              ref: `message = "我正在学 Python"
-print(message)`, note:"变量名用 message，字符串用双引号；输出就是这句话本身。" },
-            { t:"code", q:"练习 2.2 多条简单消息：先打印一条消息，再把变量的值改成新消息，再打印一次。",
-              ref: `message = "第一条消息"
-print(message)
-
-message = "第二条消息"
-print(message)`, note:"关键是同一变量先后指向两个值，Python 打印的都是当时的最新值。" },
-            { t:"code", q:"练习 1.2 输入错误：在 hello_world.py 里故意写错一处（如把 print 写成 Print，或删掉一个引号），运行并读懂报错，再改回来。",
-              ref: `Print("Hello Python world!")
-# NameError: name 'Print' is not defined
-# 大小写写错 → 名称错误；若删掉右引号 → SyntaxError`,
-              note:"这一题不要求交代码，要求你能说出“错误类型 + 出错行号”。" }
-          ]
-        },
-
-        /* ---------------- HW2 ---------------- */
-        {
-          id: "HW2", idx: "B",
-          title: "作业 B · 字符串专项",
-          sub: "对应教材练习 2.3–2.8，共 16 题（含 4 道编程题）",
-          points: [
-            { h: "本作业覆盖", list: [
-              "个性化消息（f 字符串）、大小写三连、名言打印、删空白、删扩展名。"
-            ]}
-          ],
-          items: [
-            { t:"single", stem:"name = \"ERIC\"，想输出 Hello Eric, would you like to learn some Python today? 应该用？", opts:["name.lower()","name.upper()","name.title()","name.strip()"], a:2,
-              ex:"Eric 是首字母大写，所以用 title()；若用 lower() 会变成 eric。" },
-            { t:"single", stem:"变量 famous_person = \"Albert Einstein\"，要拼出带引号的名言，最合适的写法是？", opts:["用单引号包住整句，里面用双引号表示名言","用双引号包住整句，里面的双引号加反斜杠转义","不能用引号","把名言拆成两个变量"], a:0,
-              ex:"外层单引号、内层双引号最省事：'Albert Einstein once said, \"...\"'。" },
-            { t:"single", stem:"人名 \"  ada lovelace  \"（前后都有空格），要输出干净的名字，用？", opts:["strip()","title()","removeprefix()","replace()"], a:0,
-              ex:"strip() 删两端空白，再 .title() 还能顺带调大小写：name.strip().title()。" },
-            { t:"single", stem:"filename = \"python_notes.txt\"，想只显示 python_notes，正确写法是？", opts:["filename.rstrip(\".txt\")","filename.removesuffix(\".txt\")","filename.strip(\".txt\")","filename.removeprefix(\"python\")"], a:1,
-              ex:"按后缀删除用 removesuffix，参数包含点。" },
-            { t:"single", stem:"下列哪一句会报语法错误？", opts:["print(\"It's fine\")","print('It is fine')","print('It's fine')","print(\"It\\'s fine\")"], a:2,
-              ex:"第三句外层单引号，里面又有撇号，字符串被提前截断 → SyntaxError。" },
-            { t:"single", stem:"要把一句话里的换行保留、每行开头再缩进一格，应该？", opts:["只用 \\n","\\n 后面接 \\t","只用 \\t","用 strip()"], a:1,
-              ex:"\\n 换行、\\t 缩进，组合写：\"A\\n\\tB\\n\\tC\"。" },
-            { t:"judge", stem:"f 字符串的花括号里只能放变量名，不能调用方法。", a:false,
-              ex:"可以写 {full_name.title()} 这样的方法调用，教材示例就是。" },
-            { t:"judge", stem:"upper() 之后不重新赋值，原变量的值仍然是原来的大小写。", a:true,
-              ex:"字符串方法都返回新字符串，原变量不变。" },
-            { t:"fill", q:"name = \"ada lovelace\"，print(name.title()) 输出：{}", a:["Ada Lovelace"],
-              ex:"每个单词首字母大写。" },
-            { t:"fill", q:"print(\"Hello, \" + name + \"!\") 这种拼法，用 f 字符串写是 print(f\"Hello, {}!\")", a:["{name}"],
-              ex:"f 字符串里变量放花括号。" },
-            { t:"fill", q:"\"\\tPython\" 打印时，Python 前面会多出一个{}。", a:["制表符|缩进|tab|Tab"],
-              ex:"\\t 就是制表符，视觉上是一个缩进。" },
-            { t:"fill", q:"name = \"  bob  \"，name.strip() 的结果是：{}", a:["bob"],
-              ex:"两端空白清掉。" },
-            { t:"code", q:"练习 2.3 个性化消息：用变量表示一个人的名字，打印 Hello Eric, would you like to learn some Python today?（名字用 title 处理）。",
-              ref: `name = "eric"
-message = f"Hello {name.title()}, would you like to learn some Python today?"
-print(message)`,
-              note:"注意逗号、问号的位置；f 要紧贴引号。" },
-            { t:"code", q:"练习 2.4 调整名字的大小写：用变量表示一个人名，分别以全小写、全大写、首字母大写三种方式打印。",
-              ref: `name = "Ada Lovelace"
-print(name.lower())
-print(name.upper())
-print(name.title())`,
-              note:"三个方法各打印一次，注意输出顺序：小写、大写、首字母大写。" },
-            { t:"code", q:"练习 2.5 / 2.6 名言：用变量 famous_person 存人名，message 存整句名言，再打印（名言要带引号）。",
-              ref: `famous_person = "Albert Einstein"
-message = f'{famous_person} once said, "A person who never made a mistake never tried anything new."'
-print(message)`,
-              note:"外层用单引号，人名用 f 字符串插进去，名言本身的双引号就能原样保留。" },
-            { t:"code", q:"练习 2.7 删除空白人名：人名前后带空白，分别用 lstrip()、rstrip()、strip() 处理并打印三种结果。",
-              ref: `name = "\\tAda Lovelace  "
-print(name.lstrip())
-print(name.rstrip())
-print(name.strip())`,
-              note:"\\t 也是空白，lstrip 会把它一起删掉；对比三次输出就能看出区别。" }
-          ]
-        },
-
-        /* ---------------- HW3 ---------------- */
-        {
-          id: "HW3", idx: "C",
-          title: "作业 C · 数字专项",
-          sub: "对应教材练习 2.9–2.10 及 2.4 全部内容，共 14 题（含 2 道编程题）",
-          items: [
-            { t:"single", stem:"练习 2.9 要求用四种运算都得到 8，下列哪组是对的？", opts:["5+3、10-2、2*4、16/2","5+2、10-3、2*4、8/1","4+4、9-2、3*3、8/2","6+2、10-2、2*3、16/4"], a:0,
-              ex:"加 5+3=8，减 10-2=8，乘 2*4=8，除 16/2=8.0（除法结果是浮点，但显示仍是 8.0）。" },
-            { t:"single", stem:"print(16 / 2) 会输出？", opts:["8","8.0","4","报错"], a:1,
-              ex:"除法永远返回浮点数，所以是 8.0 而不是 8。" },
-            { t:"single", stem:"favorite = 7，想打印 “我最喜欢的数字是 7”，正确的是？", opts:["print(\"我最喜欢的数字是 favorite\")","print(f\"我最喜欢的数字是 {favorite}\")","print(\"我最喜欢的数字是 \" + 7)","print(\"我最喜欢的数字是 {favorite}\")"], a:1,
-              ex:"f 字符串才能把变量值插进去；第三项字符串加数字会 TypeError。" },
-            { t:"single", stem:"2 ** 10 等于？", opts:["20","100","1024","1000"], a:2,
-              ex:"2 的 10 次方 = 1024。" },
-            { t:"single", stem:"print(0.1 + 0.1) 输出？", opts:["0.2","0.20000000000000001","0.1","1"], a:0,
-              ex:"这一组刚好能精确表示，输出就是 0.2；0.2+0.1 才会出现长尾。" },
-            { t:"single", stem:"下列表达式结果不是浮点数的是？", opts:["4 / 2","1 + 2.0","2 * 3.0","2 ** 3"], a:3,
-              ex:"2**3 = 8，两个操作数都是整数，结果是整数；其余三个都涉及除法或浮点。" },
-            { t:"judge", stem:"x, y = 1 会报错，因为变量和值的个数不相同。", a:true,
-              ex:"教材：只要变量数和值的个数相同，Python 就能正确赋值；不相同就报 ValueError。" },
-            { t:"judge", stem:"常量 MAX_CONNECTIONS 一旦定义，Python 就会阻止你修改它。", a:false,
-              ex:"Python 没有内置常量类型，全大写只是给程序员的约定，技术上仍可改。" },
-            { t:"fill", q:"2 ** 5 的结果是：{}", a:["32"],
-              ex:"2 的五次方 = 32。" },
-            { t:"fill", q:"(1 + 2) * 3 的结果是：{}", a:["9"],
-              ex:"括号先算，3*3=9；不写括号则是 1+6=7。" },
-            { t:"fill", q:"1_000_000 打印出来是：{}", a:["1000000"],
-              ex:"下划线不打印。" },
-            { t:"fill", q:"把圆周率近似值 3.14 存成常量，按约定变量名写作 {} = 3.14。", a:["PI|Pi"],
-              ex:"常量全大写；多个单词用下划线，如 MAX_SPEED。" },
-            { t:"code", q:"练习 2.9 数字 8：写 4 条 print，分别用 +、-、*、/ 得到 8。",
-              ref: `print(5 + 3)
-print(10 - 2)
-print(2 * 4)
-print(16 / 2)`,
-              note:"输出 4 行：8、8、8、8.0。最后一行是浮点，属于正常现象。" },
-            { t:"code", q:"练习 2.10 最喜欢的数：用变量存你最喜欢的数，用 f 字符串拼一句话打印出来。",
-              ref: `favorite_number = 7
-message = f"我最喜欢的数字是 {favorite_number}！"
-print(message)`,
-              note:"先存变量，再拼消息，最后打印——教材示范的三步结构。" }
-          ]
-        },
-
-        /* ---------------- HW4 ---------------- */
-        {
-          id: "HW4", idx: "D",
-          title: "综合测验 · 第 1–2 章",
-          sub: "20 题，覆盖起步、变量、字符串、数字、注释，难度接近单元测",
-          items: [
-            { t:"single", stem:"下列哪一项不是合法的变量名？", opts:["_score","score_2","2score","Score"], a:2,
-              ex:"不能以数字开头。下划线开头是合法的。" },
-            { t:"single", stem:"print(\"python\".title()) 输出？", opts:["python","Python","PYTHON","报错"], a:1,
-              ex:"单个单词，title 把首字母大写 → Python。" },
-            { t:"single", stem:"执行 message = \"A\" 后立刻 print(message)，再执行 message = \"B\"，此时 message 的值是？", opts:["A","B","AB","空"], a:1,
-              ex:"变量始终记录最新赋的值。" },
-            { t:"single", stem:"下列哪个表达式的结果是字符串？", opts:["3 + 2","f\"{3+2}\"","3 ** 2","10 / 2"], a:1,
-              ex:"f 字符串的结果一定是字符串，这里会得到 \"5\"。" },
-            { t:"single", stem:"要把 \"  Hello  \" 变成 \"Hello\"，并且让变量本身也变干净，应该？", opts:["print(s.strip())","s = s.strip()","s.strip()","s = strip(s)"], a:1,
-              ex:"必须把返回值重新赋给变量。" },
-            { t:"single", stem:"下面哪一行会导致 SyntaxError？", opts:["print(\"don't stop\")","print('don\\'t stop')","print('don't stop')","print(f\"{'x'}\")"], a:2,
-              ex:"第三行外层单引号里出现撇号，字符串提前结束。" },
-            { t:"single", stem:"10 / 4 的结果是？", opts:["2","2.5","2.0","2.25"], a:1,
-              ex:"10/4 = 2.5，浮点。" },
-            { t:"single", stem:"语句 x, y = 1, 2 执行后，x 和 y 分别是？", opts:["x=1,y=2","x=2,y=1","x=1,y=1","报错"], a:0,
-              ex:"按顺序一一对应。" },
-            { t:"single", stem:"下面哪个是注释？", opts:["print(\"# 你好\")","# 你好","\"# 你好\"","f\"# 你好\""], a:1,
-              ex:"只有行首（或代码后）的 # 才是注释；引号里的 # 是字符串内容。" },
-            { t:"single", stem:"程序报 “NameError: name 'x' is not defined”，说明？", opts:["x 的值类型不对","x 没有赋值就被使用，或名字拼错","x 是保留字","Python 没安装"], a:1,
-              ex:"名称错误只有两种常见原因：未赋值、拼错。" },
-            { t:"judge", stem:"f\"{2+3}\" 的输出是 5，但它的类型是字符串。", a:true,
-              ex:"f 字符串永远返回字符串，屏幕上看起来是 5，类型是 str。" },
-            { t:"judge", stem:"变量名 student_name 和 StudentName 是同一个变量。", a:false,
-              ex:"Python 区分大小写。" },
-            { t:"judge", stem:"print 既是函数名，也可以拿来当变量名，只要不调用它。", a:false,
-              ex:"教材明确要求不要用函数名/关键字当变量名，这会覆盖内置函数，后患无穷。" },
-            { t:"judge", stem:"\"3.14\" 是字符串，3.14 是浮点数。", a:true,
-              ex:"带引号就是字符串，不能直接参与数学运算。" },
-            { t:"fill", q:"print(\"Languages:\\n\\tPython\") 会输出 {} 行。", a:["2|两"],
-              ex:"\\n 分成 Languages 和下一行；\\t 只是缩进，不额外换行。" },
-            { t:"fill", q:"message = \"Hello\"；print(message.lower()) 输出：{}", a:["hello"],
-              ex:"lower 转小写。" },
-            { t:"fill", q:"\"  abc  \".strip() 的结果是：{}", a:["abc"],
-              ex:"两端空白删除。" },
-            { t:"fill", q:"2 + 3 * 4 ** 2 的结果是：{}", a:["50"],
-              ex:"先乘方 4**2=16，再乘 3*16=48，再加 2 得 50。" },
-            { t:"fill", q:"f\"{1 + 1}\" 的结果是字符串 {}。", a:["2"],
-              ex:"花括号里先算 1+1=2，再转成字符串 \"2\"。" },
-            { t:"fill", q:"在 Python 中，一段以 # 开头的文字叫{}。", a:["注释|comment"],
-              ex:"注释（comment），解释器会忽略。" }
-          ]
-        }
-      ]
+     "id": "py-1-1",
+     "idx": 1,
+     "title": "搭建编程环境",
+     "sub": "教材 1.1 · 装 Python、进解释器、认清提示符",
+     "points": [
+      {
+       "h": "1. 装哪个版本",
+       "p": [
+        "教材要求 <b>Python 3.9 或更高</b>（书里示例用的是 3.11）。装 3.10、3.12、3.13 都能跑书上所有代码。",
+        "查版本：<code>python3 --version</code>，能打印出 <code>Python 3.11.0</code> 这类信息，才算装好、并且在 PATH 里。"
+       ]
+      },
+      {
+       "h": "2. 进交互式解释器",
+       "p": [
+        "macOS / Linux 输入 <code>python3</code>；Windows 输入 <code>python</code>。",
+        "出现 <code>&gt;&gt;&gt;</code> 就进了 Python：敲一行、算一行，关掉就没了。",
+        "退出用 <code>exit()</code>，或按 <code>Ctrl+D</code>（Windows 按 <code>Ctrl+Z</code> 再回车）。"
+       ],
+       "code": "<span class=\"out\">&gt;&gt;&gt;</span> print(\"Hello Python interpreter!\")\nHello Python interpreter!"
+      },
+      {
+       "h": "3. 别把终端提示符当 Python 提示符",
+       "list": [
+        "<code>%</code>、<code>$</code> 是 macOS / Linux 的终端提示符；<code>C:\\&gt;</code> 是 Windows 命令提示符；只有 <code>&gt;&gt;&gt;</code> 才是 Python。",
+        "Windows 安装时<b>必须勾选 Add Python 3.x to PATH</b>，否则命令行里输入 python 会提示“不是内部或外部命令”。",
+        "Python 2 和 Python 3 是两套命令（<code>python</code> / <code>python3</code>），教材一律用 Python 3。"
+       ]
+      },
+      {
+       "h": "4. 程序要存成 .py 文件",
+       "p": [
+        "解释器适合试算，不适合写程序。真正的程序要写在 <b>.py</b> 文件里：系统靠扩展名认出它是 Python，编辑器才有语法高亮。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "在 macOS 上确认版本，进入解释器算 2 + 3，然后退出。",
+       "code": "$ python3 --version\nPython 3.11.0 (main, ...)\n$ python3\n<span class=\"out\">&gt;&gt;&gt;</span> 2 + 3\n5\n<span class=\"out\">&gt;&gt;&gt;</span> exit()",
+       "a": "<b>三个动作：</b>查版本用 <code>python3 --version</code>；进解释器用 <code>python3</code>，看到 <code>&gt;&gt;&gt;</code> 才敲代码；退出用 <code>exit()</code>。注意 macOS 上没有 <code>python</code> 这个命令。"
+      },
+      {
+       "q": "终端提示符是 C:\\Users\\HanBer> 时，直接敲 print(1) 会发生什么？",
+       "a": "<b>报错。</b>这时还在 Windows 命令提示符里，不是 Python。要先输入 <code>python</code> 进解释器，出现 <code>&gt;&gt;&gt;</code> 后再敲 <code>print(1)</code>。分清“现在是 shell 还是 Python”，是本章第一个坎。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "书里要求的最低 Python 版本是多少？",
+       "opts": [
+        "Python 2.7",
+        "Python 3.6",
+        "Python 3.9",
+        "必须是 Python 3.11"
+       ],
+       "a": 2,
+       "ex": "教材明确写：只要安装 3.9 或更高版本，就能运行本书所有代码。3.11 只是编写时的最新版。"
+      },
+      {
+       "t": "single",
+       "stem": "在 macOS 的终端里启动 Python 3 解释器，应该输入？",
+       "opts": [
+        "python",
+        "python3",
+        "py",
+        "python3.11.exe"
+       ],
+       "a": 1,
+       "ex": "macOS 里 python 可能指向过期的系统 Python 或根本不存在，必须用 python3；Windows 才用 python。"
+      },
+      {
+       "t": "single",
+       "stem": "终端里出现 >>> 这个符号，说明？",
+       "opts": [
+        "程序崩溃了",
+        "正在等待输入文件名",
+        "已经进入 Python 交互式解释器",
+        "终端正在下载 Python"
+       ],
+       "a": 2,
+       "ex": ">>> 是 Python 的交互式提示符，后面可以直接敲代码，回车立即执行并显示结果。"
+      },
+      {
+       "t": "single",
+       "stem": "文件名的 .py 扩展名有什么用？",
+       "opts": [
+        "让文件变小",
+        "告诉编辑器和系统这是 Python 程序，用 Python 解释器运行",
+        "表示这是第 1 版文件",
+        "没有作用，随便写"
+       ],
+       "a": 1,
+       "ex": "教材原话：末尾的 .py 指出这是一个 Python 程序，因此编辑器将使用 Python 解释器来运行它。"
+      },
+      {
+       "t": "single",
+       "stem": "关闭 Python 交互式解释器，下列哪种做法正确？",
+       "opts": [
+        "按 Ctrl+C",
+        "输入 exit() 或按 Ctrl+D",
+        "直接合上电脑",
+        "输入 quit Python"
+       ],
+       "a": 1,
+       "ex": "exit() 是官方写法；快捷键是 Ctrl+D（Windows 为 Ctrl+Z 再回车）。Ctrl+C 只是中断当前正在跑的程序。"
+      },
+      {
+       "t": "judge",
+       "stem": "Python 2 和 Python 3 的启动命令完全一样，可以混用。",
+       "a": false,
+       "ex": "必须区分：Python 3 用 python3（Windows 用 python，但要确认 PATH 指向 3.x）。教材反复提醒 macOS 把所有 python 换成 python3。"
+      },
+      {
+       "t": "judge",
+       "stem": "只要装了 3.9 以上版本，书里所有代码都能运行。",
+       "a": true,
+       "ex": "教材 1.1.1 明确写了这一点。"
+      },
+      {
+       "t": "fill",
+       "q": "交互式解释器里，退出命令是 {}（也可以按 Ctrl+D）。",
+       "a": [
+        "exit()|exit"
+       ],
+       "ex": "exit() 后面那对括号不能省——它是一个函数调用。"
+      },
+      {
+       "t": "fill",
+       "q": "Windows 安装 Python 时，必须勾选的复选框是 Add Python 3.x to {}。",
+       "a": [
+        "PATH|Path"
+       ],
+       "ex": "勾了 PATH，才能在任意目录的终端里直接敲 python。"
+      },
+      {
+       "t": "fill",
+       "q": "在终端里查 Python 版本，命令是 {}。",
+       "a": [
+        "python3 --version|python --version|python3 -V|python -V"
+       ],
+       "ex": "macOS / Linux 用 python3，Windows 用 python；能输出版本号，说明装好了而且 PATH 配对了。"
+      },
+      {
+       "t": "judge",
+       "stem": "在交互式解释器里敲过的代码，关掉窗口后还能原样再运行一遍。",
+       "a": false,
+       "ex": "解释器只算当前这一行，退出就清空。要保留、要反复运行，必须写成 .py 文件。"
+      },
+      {
+       "t": "single",
+       "stem": "终端提示符是 C:\\Users\\HanBer> 时直接输入 print(1)，结果是？",
+       "opts": [
+        "报错，因为现在还在命令提示符里，不是 Python",
+        "输出 1",
+        "自动进入解释器并输出 1",
+        "没有任何反应"
+       ],
+       "a": 0,
+       "ex": "C:\\...> 是 Windows 命令提示符，print 是 Python 语句。先输入 python 进解释器，出现 >>> 再敲。"
+      }
+     ],
+     "no": "1.1"
+    },
+    {
+     "id": "py-1-2",
+     "idx": 2,
+     "title": "安装文本编辑器（VS Code）",
+     "sub": "教材 1.2 · 装扩展、打开文件夹、选解释器",
+     "points": [
+      {
+       "h": "1. 为什么还要编辑器",
+       "p": [
+        "解释器只能一行一行敲，退出就没了，也没法给程序起名、加注释。",
+        "编辑器把代码存成 .py 文件，提供语法高亮、自动补全、错误波浪线，还能一键运行。"
+       ]
+      },
+      {
+       "h": "2. 装 Python 扩展",
+       "p": [
+        "在 VS Code 左侧扩展面板搜 <code>Python</code>，安装 <b>Microsoft</b> 发布的那个（图标是蓝色蛇形）。",
+        "它负责语法检查、运行按钮、调试、以及“选择解释器”。没有它，VS Code 就是一个普通文本编辑器。"
+       ]
+      },
+      {
+       "h": "3. 打开文件夹，不要只打开文件",
+       "p": [
+        "菜单 <b>File &gt; Open Folder</b>，选中 <code>python_work</code> 文件夹。",
+        "好处：左侧资源管理器列出整个代码目录；内置终端默认就停在这个目录，不用每次 <code>cd</code>。"
+       ]
+      },
+      {
+       "h": "4. 选解释器，改完先保存",
+       "list": [
+        "命令面板 <code>Ctrl+Shift+P</code>（macOS <code>Cmd+Shift+P</code>）→ 输入 <b>Python: Select Interpreter</b> → 选带 <code>python3.x</code> 的那一项。",
+        "修改代码后必须 <b>Ctrl+S / Cmd+S</b> 保存，再运行；不保存跑的是磁盘上的旧版本。",
+        "教材建议把代码文件夹叫 <code>python_work</code>，放在桌面或主目录，路径短、好 cd。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "第一次用 VS Code 写 Python，正确的顺序是什么？",
+       "a": "<b>①</b> 装 Microsoft 的 Python 扩展；<b>②</b> File &gt; Open Folder 打开 python_work；<b>③</b> Python: Select Interpreter 选 python3.x；<b>④</b> 新建 hello_world.py，写完 Ctrl+S 保存；<b>⑤</b> Ctrl+F5 运行。顺序反了最容易出现“改了没生效”“解释器找不到”。"
+      },
+      {
+       "q": "装了 VS Code、但没装 Python 扩展，还能不能运行程序？",
+       "a": "<b>能，但很难受。</b>你可以自己在终端敲 <code>python3 hello_world.py</code> 运行；失去的是语法高亮、拼写波浪线、一键运行和选择解释器的入口。所以扩展是必装项。"
+      }
+     ],
+     "items": [
+      {
+       "t": "judge",
+       "stem": "没装 VS Code 就完全不能学 Python。",
+       "a": false,
+       "ex": "VS Code 只是推荐。教材也说：如果你已装了别的编辑器并会配置它运行 Python，也可以用它。"
+      },
+      {
+       "t": "fill",
+       "q": "教材建议把代码文件夹 python_work 放在{}上，后续步骤最省事。",
+       "a": [
+        "桌面|Desktop"
+       ],
+       "ex": "教材原话：将它放在桌面上可更轻松地完成后续步骤。"
+      },
+      {
+       "t": "single",
+       "stem": "在 VS Code 里写 Python，教材推荐装哪个扩展？",
+       "opts": [
+        "Microsoft 发布的 Python 扩展",
+        "Code Runner",
+        "Python 中文语言包",
+        "一个都不用装"
+       ],
+       "a": 0,
+       "ex": "认准发布者 Microsoft；它提供语法检查、运行、调试、选解释器。别的同类扩展可能只是换个按钮。"
+      },
+      {
+       "t": "single",
+       "stem": "为什么建议用 File > Open Folder 打开 python_work，而不是双击某个 .py 文件？",
+       "opts": [
+        "内置终端会定位到该目录，运行和切目录都省事",
+        "打开文件夹速度更快",
+        "只有文件夹模式才能保存文件",
+        "双击打开会删除文件"
+       ],
+       "a": 0,
+       "ex": "打开文件夹后，VS Code 的内置终端默认就在这个目录，python3 hello_world.py 直接能跑，不用先 cd。"
+      },
+      {
+       "t": "single",
+       "stem": "改完代码点运行，输出还是修改前的内容，最可能的原因是？",
+       "opts": [
+        "文件没保存",
+        "Python 没装",
+        "扩展没装",
+        "缩进写错了"
+       ],
+       "a": 0,
+       "ex": "运行的是磁盘上的文件，没 Ctrl+S 就还是旧版本。这是新手最高频的“灵异事件”。"
+      },
+      {
+       "t": "fill",
+       "q": "打开命令面板的快捷键是 Ctrl+Shift+P，macOS 上是 {}。",
+       "a": [
+        "Cmd+Shift+P|⌘+Shift+P|Command+Shift+P"
+       ],
+       "ex": "macOS 把 Ctrl 换成 Cmd，其余不变。"
+      },
+      {
+       "t": "fill",
+       "q": "选择解释器的命令是 Python: Select {}。",
+       "a": [
+        "Interpreter|解释器"
+       ],
+       "ex": "Select Interpreter 选中的解释器决定了运行和检查用的是哪个 Python。"
+      },
+      {
+       "t": "judge",
+       "stem": "VS Code 是 Python 官方编辑器，不装它就不能学 Python。",
+       "a": false,
+       "ex": "VS Code 是微软的通用编辑器，Python 官方只提供解释器。用 PyCharm、Sublime、甚至记事本都能写，只是不方便。"
+      },
+      {
+       "t": "judge",
+       "stem": "编辑器只是写文件的地方，真正执行代码的还是 Python 解释器。",
+       "a": true,
+       "ex": "编辑器负责写、存、提示；语法检查也调解释器。运行的本质是解释器读 .py 文件。"
+      },
+      {
+       "t": "single",
+       "stem": "刚装好 VS Code，第一次打开最该先做的两件事是？",
+       "opts": [
+        "装 Python 扩展、打开代码文件夹",
+        "先换主题和字体",
+        "先装十个插件",
+        "先建十个空文件"
+       ],
+       "a": 0,
+       "ex": "先把“能写、能跑”的最小链路打通，其他美化都是后话。"
+      }
+     ],
+     "no": "1.2"
+    },
+    {
+     "id": "py-1-3",
+     "idx": 3,
+     "title": "运行 hello_world.py",
+     "sub": "教材 1.3 · 第一个程序：写、存、跑",
+     "points": [
+      {
+       "h": "1. 三步走",
+       "list": [
+        "新建文件，存成 <b>hello_world.py</b>（必须带 .py）。",
+        "写入一行：<code>print(\"Hello Python world!\")</code>。",
+        "保存（Ctrl+S），然后 <b>Run &gt; Run Without Debugging</b>，或按 <b>Ctrl+F5</b>。"
+       ]
+      },
+      {
+       "h": "2. 输出在哪里",
+       "p": [
+        "VS Code 下方的<b>终端</b>面板：第一行是它替你执行的命令，下面才是程序输出。",
+        "输出里没有引号——引号只是告诉 Python “这是字符串”，不会打印出来。"
+       ]
+      },
+      {
+       "h": "3. print 是什么",
+       "p": [
+        "<code>print()</code> 是一个函数：把括号里的内容显示到终端。括号里可以是字符串、数字、变量、表达式。",
+        "程序<b>从上到下按行执行</b>；没有 print，就没有输出——不是程序没跑，而是它没让你看见。"
+       ]
+      },
+      {
+       "h": "4. 名字不用固定",
+       "p": [
+        "文件名随便起，只要以 <code>.py</code> 结尾；教材叫 hello_world.py 只是沿袭惯例。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "写出 hello_world.py 并运行。",
+       "code": "print(\"Hello Python world!\")",
+       "a": "<b>运行结果：</b><code>Hello Python world!</code><br>点 Run Without Debugging 后，终端会先显示执行的命令，再显示这一行输出。没有报错、没有输出，通常是文件没保存或 print 被注释掉了。"
+      },
+      {
+       "q": "把输出改成中文和数字，怎么写？",
+       "code": "print(\"你好，Python\")\nprint(2026)",
+       "a": "<b>两行输出：</b>你好，Python / 2026。<br>数字不用加引号；加了引号就变成字符串。print 每次调用输出一行，想输出多行就写多条 print。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "在 VS Code 里不调试、直接运行程序，菜单和快捷键是？",
+       "opts": [
+        "Run ▶ Start Debugging，F5",
+        "Run ▶ Run Without Debugging，Ctrl+F5",
+        "Terminal ▶ New Terminal，Ctrl+`",
+        "File ▶ Save，Ctrl+S"
+       ],
+       "a": 1,
+       "ex": "F5 是带调试运行；教材用的是 Run Without Debugging / Ctrl+F5，输出直接出现在底部终端。"
+      },
+      {
+       "t": "fill",
+       "q": "执行 print(\"Hello Python world!\")，屏幕上输出：{}",
+       "a": [
+        "Hello Python world!"
+       ],
+       "ex": "print 把括号里字符串的内容原样打印，引号本身不输出。"
+      },
+      {
+       "t": "single",
+       "stem": "print() 函数的作用是？",
+       "opts": [
+        "把括号里的内容显示到终端",
+        "把内容写进文件",
+        "读取键盘输入",
+        "把结果存成数字"
+       ],
+       "a": 0,
+       "ex": "print 只负责“显示”。要写进文件得用文件操作，要读输入用 input()。"
+      },
+      {
+       "t": "single",
+       "stem": "运行结果显示在 VS Code 的哪个面板？",
+       "opts": [
+        "终端",
+        "问题",
+        "调试控制台",
+        "搜索结果"
+       ],
+       "a": 0,
+       "ex": "Run Without Debugging 在“终端”里跑；调试模式（F5）才用“调试控制台”。"
+      },
+      {
+       "t": "single",
+       "stem": "字符串两边的引号，打印时会一起显示吗？",
+       "opts": [
+        "不会，引号只是标记“这是字符串”",
+        "会，原样显示",
+        "会显示成单引号",
+        "看 print 的心情"
+       ],
+       "a": 0,
+       "ex": "引号是语法，不是内容。想打印引号本身，要写成 print('\"Hello\"') 或在字符串里转义。"
+      },
+      {
+       "t": "judge",
+       "stem": "文件名必须叫 hello_world.py，改成 hi.py 就运行不了。",
+       "a": false,
+       "ex": "名字随意，只要求 .py 扩展名。教材用 hello_world.py 是传统，不是规定。"
+      },
+      {
+       "t": "judge",
+       "stem": "终端里一行输出都没有，可能是那行 print 被 # 注释掉了。",
+       "a": true,
+       "ex": "被注释的代码解释器会跳过；也可能是没保存、或 print 写在了没执行的函数里。"
+      },
+      {
+       "t": "fill",
+       "q": "Python 程序文件的扩展名是 {}。",
+       "a": [
+        ".py|py"
+       ],
+       "ex": "扩展名让系统知道用 Python 打开，也让编辑器开启语法高亮。"
+      },
+      {
+       "t": "fill",
+       "q": "在 VS Code 里“不调试、直接运行”的快捷键是 {}。",
+       "a": [
+        "Ctrl+F5|ctrl+f5"
+       ],
+       "ex": "Ctrl+F5 是 Run Without Debugging；F5 会进调试模式，多一层断点逻辑。"
+      },
+      {
+       "t": "code",
+       "q": "新建 hello_world.py，第一行输出 Hello Python world!，第二行输出一句你自己的话（中文也行）。",
+       "ref": "print(\"Hello Python world!\")\nprint(\"今天开始学 Python\")",
+       "note": "检查点：文件名以 .py 结尾、两行都保存了、终端里出现两行输出。"
+      }
+     ],
+     "no": "1.3"
+    },
+    {
+     "id": "py-1-4",
+     "idx": 4,
+     "title": "排错：读懂 traceback",
+     "sub": "教材 1.4 · 报错不可怕，可怕的是不看最后一行",
+     "points": [
+      {
+       "h": "1. traceback 从下往上读",
+       "p": [
+        "<b>最后一行</b>：错误类型 + 具体说明，比如 <code>NameError: name 'mesage' is not defined</code>。",
+        "<b>倒数第二行</b>：出错的那句代码；再往上是文件名和行号（<code>line 2</code>）。",
+        "先修最后一行说的问题，其余多是连锁反应。"
+       ],
+       "code": "Traceback (most recent call last):\n  File \"hello_world.py\", line 2, in &lt;module&gt;\n    print(mesage)\nNameError: name 'mesage' is not defined. Did you mean: 'message'?"
+      },
+      {
+       "h": "2. 三类最常见的错误",
+       "list": [
+        "<b>NameError</b>：名字没定义——变量名拼错、大小写不一致、先用了后赋值。",
+        "<b>SyntaxError</b>：语法不对——引号不配对、括号少一个、用了中文引号或中文冒号。",
+        "<b>IndentationError</b>：缩进不一致——多打了空格，或和前面对不齐。"
+       ]
+      },
+      {
+       "h": "3. Did you mean 是白送的答案",
+       "p": [
+        "Python 3.10 以后，拼错的变量名会直接提示 <code>Did you mean: 'message'?</code>，照着改就行。",
+        "错误信息里的行号是<b>发现问题的那一行</b>；少一个右括号时，报的往往是下一行。"
+       ]
+      },
+      {
+       "h": "4. 一次只修一个",
+       "p": [
+        "改一处 → 保存 → 重新运行 → 看下一个错误。一次改十处，会连“哪处改对了”都不知道。",
+        "警告（Warning）不是错误：程序还能跑，但最好也看一眼。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "下面这段报错，问题在哪、怎么改？",
+       "code": "Traceback (most recent call last):\n  File \"hello_world.py\", line 2, in &lt;module&gt;\n    print(mesage)\nNameError: name 'mesage' is not defined. Did you mean: 'message'?",
+       "a": "<b>第 2 行把 message 拼成了 mesage</b>，Python 不认识这个名字。改回 <code>print(message)</code> 即可。最后一行已经给出了拼写建议，这是最省事的一类错误。"
+      },
+      {
+       "q": "字符串少一个引号会怎样？",
+       "code": "print(\"Hello Python world!)",
+       "a": "<b>SyntaxError: unterminated string literal</b>（字符串没有结束引号）。<br>如果引号用了中文的“ ”，会报 <code>SyntaxError: invalid character</code>——中文标点永远不能出现在代码里。"
+      }
+     ],
+     "items": [
+      {
+       "t": "judge",
+       "stem": "程序能跑起来，就不用管终端里那些警告和报错了。",
+       "a": false,
+       "ex": "很多错误不阻止程序跑完，但会让结果不对。traceback 是排错最重要的线索。"
+      },
+      {
+       "t": "fill",
+       "q": "程序出错时，Python 解释器给出的那段“错误追溯记录”英文叫：{}",
+       "a": [
+        "traceback|Traceback"
+       ],
+       "ex": "traceback 会指出出错的文件、行号、代码和错误类型，是排错第一入口。"
+      },
+      {
+       "t": "judge",
+       "stem": "语法错误是最具体、最容易定位的错误类型。",
+       "a": false,
+       "ex": "教材原话：语法错误也是最不具体的错误类型，因此可能难以找出并修复。"
+      },
+      {
+       "t": "single",
+       "stem": "traceback 里最该先看的是哪一部分？",
+       "opts": [
+        "最后一行：错误类型和说明",
+        "第一行的 Traceback 字样",
+        "中间的文件路径",
+        "整个屏幕从上往下逐字读"
+       ],
+       "a": 0,
+       "ex": "最后一行直接告诉你“错在哪类、错在什么”，其余是定位信息。"
+      },
+      {
+       "t": "single",
+       "stem": "print(mesage) 报 NameError: name 'mesage' is not defined，正确修法是？",
+       "opts": [
+        "把 mesage 改成 message",
+        "给 mesage 加一对引号",
+        "把 print 改成 Print",
+        "删掉这一行"
+       ],
+       "a": 0,
+       "ex": "加引号会让它变成字符串，错误消失但输出也变了；这是最典型的“改错方向”。"
+      },
+      {
+       "t": "single",
+       "stem": "字符串用了中文引号 “Hello”，运行结果是？",
+       "opts": [
+        "SyntaxError：代码里有非法字符",
+        "正常输出 Hello",
+        "NameError",
+        "输出乱码"
+       ],
+       "a": 0,
+       "ex": "代码里只能用英文半角引号 \" 或 '。中文引号、中文括号、中文逗号都会触发 invalid character。"
+      },
+      {
+       "t": "single",
+       "stem": "IndentationError: unexpected indent 表示？",
+       "opts": [
+        "缩进不对：多了空格，或与上一行对不齐",
+        "变量名拼错了",
+        "引号没配对",
+        "文件不存在"
+       ],
+       "a": 0,
+       "ex": "Python 靠缩进划分代码块。同一层必须严格对齐，多一个空格都算错。"
+      },
+      {
+       "t": "fill",
+       "q": "traceback 的最后一行，冒号前是错误{}，冒号后是具体说明。",
+       "a": [
+        "类型|类型名|type"
+       ],
+       "ex": "例如 NameError: name 'x' is not defined —— 冒号前 NameError，冒号后是解释。"
+      },
+      {
+       "t": "judge",
+       "stem": "一段代码里有好几处错误，Python 会一次性全部报出来。",
+       "a": false,
+       "ex": "解释器碰到第一个错误就停下（语法错误在解析阶段、运行时错误在执行阶段），修完一个才看得到下一个。"
+      },
+      {
+       "t": "judge",
+       "stem": "SyntaxError 是 Python 读代码、还没开始执行时就发现的。",
+       "a": true,
+       "ex": "语法错误属于“解析期”，整份文件连第一行都不会执行；NameError 属于“运行期”，跑到那行才炸。"
+      }
+     ],
+     "no": "1.4"
+    },
+    {
+     "id": "py-1-5",
+     "idx": 5,
+     "title": "从终端运行 Python 程序",
+     "sub": "教材 1.5 · cd、ls/dir、python3 文件名",
+     "points": [
+      {
+       "h": "1. 三条命令走完流程",
+       "list": [
+        "<code>cd</code> 目录：进入程序所在的文件夹。",
+        "<code>ls</code>（macOS/Linux）或 <code>dir</code>（Windows）：看看文件在不在。",
+        "<code>python3 hello_world.py</code>（Windows：<code>python hello_world.py</code>）：运行。"
+       ]
+      },
+      {
+       "h": "2. 路径怎么写",
+       "list": [
+        "绝对路径：从根开始，<code>/Users/hanber/Desktop/python_work</code>、<code>C:\\Users\\HanBer\\Desktop\\python_work</code>。",
+        "相对路径：<code>.</code> 当前目录，<code>..</code> 上一级目录。",
+        "路径里有空格要加引号；输入时按 <b>Tab</b> 可以自动补全。"
+       ]
+      },
+      {
+       "h": "3. 为什么要会终端",
+       "p": [
+        "换一台没有 VS Code 的电脑、把程序发给别人跑、以后连服务器，都只有终端。它是最底层、最通用的运行方式。"
+       ]
+      },
+      {
+       "h": "4. 常见报错",
+       "p": [
+        "<code>can't open file 'hello_world.py': [Errno 2] No such file or directory</code> —— 十有八九是没 cd 到文件所在目录，或者文件名打错。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "在 macOS 上从主目录进入桌面的 python_work，列出文件并运行 hello_world.py。",
+       "code": "$ cd ~/Desktop/python_work\n$ ls\nhello_world.py\n$ python3 hello_world.py\nHello Python world!",
+       "a": "<b>顺序：</b>cd 进目录 → ls 确认文件在 → python3 文件名。<code>~</code> 表示当前用户主目录。任何一步顺序错，都会得到 No such file。"
+      },
+      {
+       "q": "在 Windows 命令提示符里做同一件事。",
+       "code": "C:\\Users\\HanBer> cd Desktop\\python_work\nC:\\Users\\HanBer\\Desktop\\python_work> dir\nhello_world.py\nC:\\Users\\HanBer\\Desktop\\python_work> python hello_world.py\nHello Python world!",
+       "a": "<b>差异只有两处：</b>列文件用 <code>dir</code>，启动命令用 <code>python</code> 而不是 <code>python3</code>。终端提示符会随着 cd 变成当前目录，可以随时确认自己在哪。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "在 macOS / Linux 终端里，列出当前目录下所有未隐藏文件的命令是？",
+       "opts": [
+        "dir",
+        "ls",
+        "cd",
+        "list"
+       ],
+       "a": 1,
+       "ex": "ls = list。Windows 的对应命令才是 dir。"
+      },
+      {
+       "t": "single",
+       "stem": "在 Windows 命令提示符里查看当前目录有哪些文件，用哪个命令？",
+       "opts": [
+        "ls",
+        "dir",
+        "show",
+        "cd"
+       ],
+       "a": 1,
+       "ex": "课本 1.5.1：Windows 用 dir 显示当前目录中的所有文件。"
+      },
+      {
+       "t": "single",
+       "stem": "要进入桌面的 python_work 文件夹，用哪个命令？",
+       "opts": [
+        "cd Desktop/python_work",
+        "ls Desktop/python_work",
+        "open Desktop",
+        "run python_work"
+       ],
+       "a": 0,
+       "ex": "cd = change directory，切换目录。Windows 写法是 cd Desktop\\python_work。"
+      },
+      {
+       "t": "fill",
+       "q": "在 macOS 终端、已进入 hello_world.py 所在目录的情况下，运行这个程序的命令是：{}",
+       "a": [
+        "python3 hello_world.py"
+       ],
+       "ex": "macOS/Linux 用 python3；Windows 用 python hello_world.py。"
+      },
+      {
+       "t": "single",
+       "stem": "运行 python3 hello_world.py 之前，必须先做什么？",
+       "opts": [
+        "用 cd 进入文件所在的目录",
+        "先打开 VS Code",
+        "先 print 一下",
+        "重启终端"
+       ],
+       "a": 0,
+       "ex": "解释器按当前目录找文件。人不在那个目录，就报 can't open file。"
+      },
+      {
+       "t": "fill",
+       "q": "查看当前所在目录的命令是 {}。",
+       "a": [
+        "pwd|cd"
+       ],
+       "ex": "pwd 打印当前路径；cd 是切换目录，不带参数时在部分 shell 里也有类似效果，但标准答案是 pwd。"
+      },
+      {
+       "t": "single",
+       "stem": "报 python3: can't open file 'hello_world.py': [Errno 2] No such file or directory，说明？",
+       "opts": [
+        "当前目录里没有这个文件，路径或文件名不对",
+        "Python 没装好",
+        "文件被系统锁住了",
+        "需要管理员权限"
+       ],
+       "a": 0,
+       "ex": "先 pwd 看自己在哪、ls 看文件在不在、再核对文件名大小写。"
+      },
+      {
+       "t": "judge",
+       "stem": "ls 在 Windows 命令提示符里也能用来列出文件。",
+       "a": false,
+       "ex": "Windows 命令提示符用 dir；PowerShell 里 ls 是别名才能用。教材按系统分开讲。"
+      },
+      {
+       "t": "fill",
+       "q": "路径里的 .. 表示{}目录。",
+       "a": [
+        "上级|父|上一层|上一级"
+       ],
+       "ex": ".. 是上一级，. 是当前目录，~ 是主目录。"
+      },
+      {
+       "t": "fill",
+       "q": "在终端里输入路径时，按 {} 键可以自动补全文件名。",
+       "a": [
+        "Tab|tab"
+       ],
+       "ex": "Tab 补全能避免超长文件名手打出错。"
+      }
+     ],
+     "no": "1.5"
+    },
+    {
+     "id": "py-1-6",
+     "idx": 6,
+     "title": "本章练习（练习 1-1 ~ 1-3）",
+     "sub": "教材 1.6 · 小结与课后练习，全部动手做一遍",
+     "points": [
+      {
+       "h": "本章速查",
+       "list": [
+        "查版本 <code>python3 --version</code>；进解释器 <code>python3</code>；退出 <code>exit()</code> / <code>Ctrl+D</code>。",
+        "程序存成 <b>.py</b>；运行用 <code>Ctrl+F5</code>，或终端 <code>python3 文件名</code>。",
+        "报错先读 traceback <b>最后一行</b>，再看行号，一次只改一处。",
+        "切目录 <code>cd</code>，列文件 <code>ls</code> / <code>dir</code>。"
+       ]
+      },
+      {
+       "h": "练习怎么做才有效",
+       "p": [
+        "先自己写、自己跑；跑不通就读报错，别立刻看答案。答案只用来核对“我漏了哪一步”。",
+        "每道练习都在终端里再跑一次——同一份代码，两条路径都能跑通，才算真的会。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "练习 1-1 的参考答案长什么样？",
+       "code": "print(\"Hello Python world!\")\nprint(\"HanBer\")",
+       "a": "<b>输出两行：</b>Hello Python world! 和 HanBer。<br>检查点：文件名 .py、保存了、终端里确实出现两行，而不是只有一行。"
+      },
+      {
+       "q": "练习 1-2 让你故意写错，怎么写、怎么读？",
+       "code": "Print(\"Hello Python world!\")\n# NameError: name 'Print' is not defined\n\nprint(\"Hello Python world!)\n# SyntaxError: unterminated string literal",
+       "a": "<b>第一种：</b>把 print 首字母大写，Python 把它当变量名，报 NameError。<br><b>第二种：</b>删掉右引号，报 SyntaxError。<br>要求能说出“错误类型 + 出错行号”，这就是本章的核心能力。"
+      }
+     ],
+     "items": [
+      {
+       "t": "code",
+       "q": "练习 1.2 输入错误：在 hello_world.py 里故意写错一处（如把 print 写成 Print，或删掉一个引号），运行并读懂报错，再改回来。",
+       "ref": "Print(\"Hello Python world!\")\n# NameError: name 'Print' is not defined\n# 大小写写错 → 名称错误；若删掉右引号 → SyntaxError",
+       "note": "这一题不要求交代码，要求你能说出“错误类型 + 出错行号”。"
+      },
+      {
+       "t": "code",
+       "q": "练习 1-3 无限技能：如果你有无穷多的编程技能，你会用它们做什么？用 print 打印至少三行答案。",
+       "ref": "print(\"我会写一个帮同学自动整理错题的程序。\")\nprint(\"再做一个只用键盘就能玩的小游戏。\")\nprint(\"最后教更多人自己动手写代码。\")",
+       "note": "要求：至少三条 print，每条一句完整的话；能一次跑通、中文不乱码。"
+      },
+      {
+       "t": "fill",
+       "q": "启动解释器后出现 {}，说明已经进入 Python。",
+       "a": [
+        ">>>|三个大于号"
+       ],
+       "ex": "三个大于号是交互式提示符，这时候敲的才是 Python 代码。"
+      },
+      {
+       "t": "fill",
+       "q": "退出解释器除了 exit()，还可以按 {}。",
+       "a": [
+        "Ctrl+D|ctrl+d|Ctrl+Z"
+       ],
+       "ex": "macOS / Linux 用 Ctrl+D，Windows 用 Ctrl+Z 再回车。"
+      },
+      {
+       "t": "fill",
+       "q": "从终端运行程序，命令是 python3 加上{}。",
+       "a": [
+        "文件名|程序文件名|hello_world.py"
+       ],
+       "ex": "python3 后面跟 .py 文件的路径；不在同目录就要写路径。"
+      },
+      {
+       "t": "single",
+       "stem": "traceback 里的 line 3 表示什么？",
+       "opts": [
+        "出错位置在第 3 行",
+        "程序一共有 3 行",
+        "第 3 个文件出错",
+        "Python 版本是 3"
+       ],
+       "a": 0,
+       "ex": "行号指向“问题被发现的地方”，括号不配对时可能指向下一行。"
+      },
+      {
+       "t": "single",
+       "stem": "程序报错后，最合理的处理顺序是？",
+       "opts": [
+        "读最后一行 → 找到那一行 → 改一处 → 重新运行",
+        "整份代码重写",
+        "重装 Python",
+        "先把报错窗口关掉"
+       ],
+       "a": 0,
+       "ex": "一次只改一个变量，才能知道是哪次改动生效了。"
+      },
+      {
+       "t": "judge",
+       "stem": "装好 Python 后，双击 .py 文件就一定能运行成功。",
+       "a": false,
+       "ex": "Windows 可能没关联、路径可能不对、程序本身也可能报错。终端运行是最可靠的方式。"
+      },
+      {
+       "t": "judge",
+       "stem": "同一个 .py 文件，用 VS Code 的 Ctrl+F5 和终端 python3 运行，结果一样。",
+       "a": true,
+       "ex": "两者都是调同一个解释器跑同一个文件，只是入口不同。"
+      },
+      {
+       "t": "fill",
+       "q": "本章排错的第一习惯：先看报错信息的{}一行。",
+       "a": [
+        "最后|最后那|末尾"
+       ],
+       "ex": "最后一行 = 错误类型 + 说明，信息量最大。"
+      }
+     ],
+     "no": "1.6"
     }
-  ]
+   ]
+  },
+  {
+   "name": "第 2 章 · 变量和简单数据类型（2.1–2.7）",
+   "lessons": [
+    {
+     "id": "py-2-1",
+     "idx": 7,
+     "title": "运行 hello_world.py（变量登场）",
+     "sub": "教材 2.1 · 从一句 print 到“变量 + print”",
+     "points": [
+      {
+       "h": "1. 教材的改造",
+       "p": [
+        "在 hello_world.py 里加一行 <code>message = \"Hello Python world!\"</code>，再把 print 改成 <code>print(message)</code>。",
+        "运行结果还是 Hello Python world!——一句话被存进变量，再打印出来。"
+       ],
+       "code": "message = \"Hello Python world!\"\nprint(message)"
+      },
+      {
+       "h": "2. 变量就是给值贴标签",
+       "p": [
+        "<code>message</code> 是名字（变量名），不加引号；<code>\"Hello Python world!\"</code> 是值（字符串），加引号。",
+        "<code>print(message)</code> 打印的是值；<code>print(\"message\")</code> 打印的是 <b>message 这个词</b>。"
+       ]
+      },
+      {
+       "h": "3. 为什么要用变量",
+       "p": [
+        "一句话在程序里出现五次，改内容时只改变量一次，五处输出全变。变量是“改一处、处处生效”的工具。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "把 hello_world.py 改成变量版，并解释每一行。",
+       "code": "message = \"Hello Python world!\"\nprint(message)",
+       "a": "<b>第 1 行：</b>把字符串赋给变量 message（等号是赋值，不是相等）。<br><b>第 2 行：</b>把 message 保存的值打印出来。<br>输出：<code>Hello Python world!</code>"
+      },
+      {
+       "q": "print(message) 和 print(\"message\") 差在哪？",
+       "code": "message = \"Hello Python world!\"\nprint(message)      # Hello Python world!\nprint(\"message\")    # message",
+       "a": "加引号就是一段普通文字，原样打印；不加引号才是去取变量的值。这一组对比是本章最容易被考到的点。"
+      }
+     ],
+     "items": [
+      {
+       "t": "fill",
+       "q": "执行 message = \"Hello\"; print(message)，输出：{}",
+       "a": [
+        "Hello"
+       ],
+       "ex": "print 打印的是变量指向的值，不是变量名。"
+      },
+      {
+       "t": "single",
+       "stem": "print(\"message\") 会输出什么？",
+       "opts": [
+        "屏幕上出现 message 这个词",
+        "message 变量保存的值",
+        "空行",
+        "报 NameError"
+       ],
+       "a": 0,
+       "ex": "引号把 message 变成了字符串字面量，跟变量没有任何关系。"
+      },
+      {
+       "t": "fill",
+       "q": "message = \"Hello Python world!\" 这一行里，等号左边是{}，右边是{}。",
+       "a": [
+        "变量名",
+        "值"
+       ],
+       "ex": "左边是名字，右边是要存进去的内容。"
+      },
+      {
+       "t": "fill",
+       "q": "print(message) 输出的是 message 这个变量保存的{}。",
+       "a": [
+        "值|内容"
+       ],
+       "ex": "print 拿到的是变量指向的值，不是名字。"
+      },
+      {
+       "t": "code",
+       "q": "把 hello_world.py 改成变量版：message = \"Hello Python world!\"，再 print(message)。",
+       "ref": "message = \"Hello Python world!\"\nprint(message)",
+       "note": "改完运行，输出应与原来完全一致——说明变量把值原样带过去了。"
+      },
+      {
+       "t": "single",
+       "stem": "同一句话要在程序里出现五次，希望以后只改一处，应该？",
+       "opts": [
+        "先把值存进变量，再 print 五次",
+        "直接老老实实写五遍",
+        "用注释把五句包起来",
+        "建五个 .py 文件"
+       ],
+       "a": 0,
+       "ex": "变量就是为了消除重复：改一次，五处输出一起变。"
+      },
+      {
+       "t": "judge",
+       "stem": "message = \"Hello\" 之后执行 print(\"message\")，屏幕上显示 Hello。",
+       "a": false,
+       "ex": "加了引号打印的是 message 这个词本身。要打印值必须写 print(message)。"
+      },
+      {
+       "t": "judge",
+       "stem": "变量名不加引号，字符串要加引号；这一点决定了 print 拿到的是值还是文字。",
+       "a": true,
+       "ex": "引号 = 字面量；不加引号 = 名字，Python 会去查这个名字绑定了什么。"
+      }
+     ],
+     "no": "2.1"
+    },
+    {
+     "id": "py-2-2",
+     "idx": 8,
+     "title": "变量：命名、赋值、NameError",
+     "sub": "教材 2.2 · 名字怎么起、值怎么放进、错了怎么读",
+     "points": [
+      {
+       "h": "1. 命名三条规则",
+       "list": [
+        "只能由<b>字母、数字、下划线</b>组成，<b>不能以数字开头</b>：<code>message_1</code> 合法，<code>1_message</code> 非法。",
+        "<b>不能使用关键字和函数名</b>：<code>print</code>、<code>if</code>、<code>class</code> 都不能当变量名。",
+        "<b>区分大小写</b>：<code>name</code>、<code>Name</code>、<code>NAME</code> 是三个变量。",
+        "中文可以当变量名，但教材不推荐；也<b>不要用 l、O</b> 这种容易看错的单字母。",
+        "名字要<b>简短又有描述性</b>：<code>student_name</code> 比 <code>s</code> 好。"
+       ]
+      },
+      {
+       "h": "2. 赋值是“把右边给左边”",
+       "p": [
+        "<code>message = \"Hello\"</code>：先算右边，再把结果贴到左边的名字上。它不是数学里的“相等”。",
+        "重新赋值会覆盖旧值：<code>message = \"A\"</code> 之后 <code>message = \"B\"</code>，再打印就是 B。"
+       ],
+       "code": "message = \"Hello\"\nprint(message)   # Hello\nmessage = \"Goodbye\"\nprint(message)   # Goodbye"
+      },
+      {
+       "h": "3. NameError 怎么读",
+       "p": [
+        "报 <code>NameError: name 'mesage' is not defined</code>，只有两种原因：<b>名字拼错</b>，或<b>先用后赋值</b>。",
+        "traceback 会给行号和 <code>Did you mean</code> 建议，照着改最快。"
+       ]
+      },
+      {
+       "h": "4. 变量是标签，不是盒子",
+       "p": [
+        "同一个变量可以先指向字符串、再指向数字；Python 不要求声明类型。变量名只是“当前指向哪个值”的标签。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "判断这些名字哪些合法：message_1、1_message、class、student_name、my-name、Name。",
+       "a": "<b>合法：</b>message_1、student_name、Name。<br><b>非法：</b>1_message（数字开头）、class（关键字）、my-name（有连字符）。<br>另外 Name 和 name 是两个不同变量。"
+      },
+      {
+       "q": "这段代码为什么报错？",
+       "code": "print(message)\nmessage = \"Hello\"\n# NameError: name 'message' is not defined",
+       "a": "<b>先用后赋值。</b>Python 从上到下执行，第一行执行时 message 还不存在。把赋值挪到 print 前面即可。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "下列变量名，哪个完全合法？",
+       "opts": [
+        "1_message",
+        "greeting message",
+        "student_name",
+        "print"
+       ],
+       "a": 2,
+       "ex": "1_message 以数字开头；greeting message 含空格；print 是内置函数名不能占用。student_name 符合所有规则。"
+      },
+      {
+       "t": "single",
+       "stem": "变量名不能以什么开头？",
+       "opts": [
+        "下划线",
+        "字母",
+        "数字",
+        "中文"
+       ],
+       "a": 2,
+       "ex": "教材原话：变量名能以字母或下划线打头，但不能以数字打头。"
+      },
+      {
+       "t": "judge",
+       "stem": "在 Python 3 里，变量名可以用中文字符，但教材不推荐这么做。",
+       "a": true,
+       "ex": "教材脚注：Python 3 的变量名还支持其他 Unicode 字符（中文字符也行），但不推荐。"
+      },
+      {
+       "t": "single",
+       "stem": "为什么不能把变量命名为 print？",
+       "opts": [
+        "print 太长",
+        "print 是 Python 留作特殊用途的函数名",
+        "print 里没有元音",
+        "print 必须以大写开头"
+       ],
+       "a": 1,
+       "ex": "教材 2.2.1：不要将 Python 关键字和函数名用作变量名，因为 print 被 Python 留作特殊用途。"
+      },
+      {
+       "t": "single",
+       "stem": "出现 NameError，最可能的两个原因是？",
+       "opts": [
+        "没装 Python / 电脑太慢",
+        "变量没赋值就用 / 变量名拼错了",
+        "引号用了中文 / 文件没保存",
+        "缩进多了 / 括号少了"
+       ],
+       "a": 1,
+       "ex": "教材：名称错误通常意味着两种情况——使用前忘记赋值，或者输入变量名时拼写不正确。"
+      },
+      {
+       "t": "single",
+       "stem": "Python 中“变量”最准确的理解是？",
+       "opts": [
+        "装值的盒子",
+        "一个可以被赋值的标签，指向某个值",
+        "一段内存地址的编号",
+        "只能存数字的容器"
+       ],
+       "a": 1,
+       "ex": "教材 2.2.3 专门纠正了“盒子”这个说法：变量是标签，指向特定的值。"
+      },
+      {
+       "t": "judge",
+       "stem": "Python 的变量名区分大小写。",
+       "a": true,
+       "ex": "message、Message、MESSAGE 是三个不同变量，写错大小写一样报 NameError。"
+      },
+      {
+       "t": "judge",
+       "stem": "变量必须先声明类型（比如 int message）才能赋值。",
+       "a": false,
+       "ex": "Python 是动态类型，直接 message = \"Hello\" 就行，不需要声明类型。"
+      },
+      {
+       "t": "judge",
+       "stem": "为了让代码简洁，变量名越短越好，比如都用 a、b、c。",
+       "a": false,
+       "ex": "教材要求简短<b>且具有描述性</b>。name 比 n 好，student_name 比 s_n 好。"
+      },
+      {
+       "t": "judge",
+       "stem": "用 l 和 O 做变量名是个好主意，因为写得快。",
+       "a": false,
+       "ex": "教材明确提醒慎用小写 l 和大写 O，它们容易和数字 1、0 混淆。"
+      },
+      {
+       "t": "single",
+       "stem": "变量 message_1 合法吗？",
+       "opts": [
+        "合法，字母加下划线加数字",
+        "不合法，含数字",
+        "不合法，含下划线",
+        "不合法，太长"
+       ],
+       "a": 0,
+       "ex": "数字不能开头，但可以出现在中间或结尾。message_1 完全合法。"
+      },
+      {
+       "t": "single",
+       "stem": "下列哪个会直接导致语法错误？",
+       "opts": [
+        "greeting_message",
+        "message_1",
+        "greeting message",
+        "Message"
+       ],
+       "a": 2,
+       "ex": "变量名不能包含空格，greeting message 会被理解成两个词。"
+      },
+      {
+       "t": "fill",
+       "q": "执行下面两行后，屏幕上一共输出 {} 行。\nmessage = \"A\"\nmessage = \"B\"\nprint(message)",
+       "a": [
+        "1|一"
+       ],
+       "ex": "变量被重新赋值，只保留最新值，所以只打印 B 一行。"
+      },
+      {
+       "t": "fill",
+       "q": "变量名由字母、数字和{}组成。",
+       "a": [
+        "下划线|_"
+       ],
+       "ex": "教材三条硬规则的第一条。"
+      },
+      {
+       "t": "fill",
+       "q": "赋值用的符号是：{}（不是数学里的等于）。",
+       "a": [
+        "="
+       ],
+       "ex": "= 是赋值，把右边的值贴到左边的标签上；判断相等要用 =="
+      },
+      {
+       "t": "fill",
+       "q": "traceback 里 “Did you mean: 'message'?” 是 Python 在{}你可能想用的变量名。",
+       "a": [
+        "猜测|提示|猜"
+       ],
+       "ex": "解释器发现有个名字很像，就顺便提示你，这是近几年版本新增的贴心功能。"
+      },
+      {
+       "t": "fill",
+       "q": "变量名应既简短又具有{}。",
+       "a": [
+        "描述性|描述"
+       ],
+       "ex": "教材原话：变量名应既简短又具有描述性。"
+      }
+     ],
+     "no": "2.2"
+    },
+    {
+     "id": "py-2-3a",
+     "idx": 9,
+     "title": "字符串（一）：引号、大小写、f 字符串",
+     "sub": "教材 2.3 · 字符串怎么表示、怎么改大小写、怎么拼",
+     "points": [
+      {
+       "h": "1. 引号：单双都行，前后要配对",
+       "p": [
+        "<code>\"Hello\"</code> 和 <code>'Hello'</code> 完全等价，Python 不挑。",
+        "好处是嵌套：字符串里有撇号时用双引号包，有双引号时用单引号包。"
+       ]
+      },
+      {
+       "h": "2. 三个改大小写的方法",
+       "list": [
+        "<code>title()</code>：每个单词首字母大写，其余小写（ada lovelace → Ada Lovelace）。",
+        "<code>upper()</code>：全部大写；<code>lower()</code>：全部小写。",
+        "方法调用要加点：<code>name.title()</code>；它们<b>返回新字符串</b>，不改原变量。"
+       ],
+       "code": "name = \"ada lovelace\"\nprint(name.title())   # Ada Lovelace\nprint(name.upper())   # ADA LOVELACE\nprint(name.lower())   # ada lovelace"
+      },
+      {
+       "h": "3. f 字符串：把变量塞进句子",
+       "p": [
+        "在引号前加 <b>f</b>，花括号里写变量名或表达式：<code>print(f\"Hello, {full_name}!\")</code>。",
+        "花括号里可以调用方法：<code>f\"{name.title()}\"</code>。"
+       ]
+      },
+      {
+       "h": "4. 换行与制表",
+       "list": [
+        "<code>\\n</code> 换行，<code>\\t</code> 制表符（一段空白缩进）。",
+        "它们写在字符串里，打印时才变成真正的换行/缩进。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "用三种方法打印同一个名字。",
+       "code": "name = \"ada lovelace\"\nprint(name.title())\nprint(name.upper())\nprint(name.lower())",
+       "a": "<b>输出：</b>Ada Lovelace / ADA LOVELACE / ada lovelace。<br>注意原变量 name 一直是小写——方法返回新值，不修改原字符串。"
+      },
+      {
+       "q": "用 f 字符串拼出问候语。",
+       "code": "first_name = \"ada\"\nlast_name = \"lovelace\"\nfull_name = f\"{first_name} {last_name}\"\nprint(f\"Hello, {full_name.title()}!\")",
+       "a": "<b>输出：</b>Hello, Ada Lovelace!<br>先拼出全名，再在另一个 f 字符串里调用 title()——花括号里可以放表达式，这是 f 字符串最强的地方。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "Python 里“字符串”指的是？",
+       "opts": [
+        "一系列字符",
+        "一串数字",
+        "一个变量名",
+        "一段注释"
+       ],
+       "a": 0,
+       "ex": "教材定义：字符串（string）就是一系列字符，用引号引起。"
+      },
+      {
+       "t": "judge",
+       "stem": "Python 的字符串只能用双引号，单引号会报错。",
+       "a": false,
+       "ex": "单引号、双引号都合法，只要前后配对。两者交替使用还能方便地在字符串里放引号。"
+      },
+      {
+       "t": "single",
+       "stem": "调用方法时，变量名和方法名之间用什么符号？",
+       "opts": [
+        "逗号 ,",
+        "句点 .",
+        "加号 +",
+        "冒号 :"
+       ],
+       "a": 1,
+       "ex": "name.title() 里的句点让 Python 对 name 执行 title() 指定的操作。"
+      },
+      {
+       "t": "single",
+       "stem": "f 字符串里的 f 表示什么？",
+       "opts": [
+        "float（浮点数）",
+        "format（设置格式）",
+        "function（函数）",
+        "file（文件）"
+       ],
+       "a": 1,
+       "ex": "教材：f 是 format 的简写，因为 Python 通过把花括号里的变量替换成值来设置字符串格式。"
+      },
+      {
+       "t": "single",
+       "stem": "下面哪个是正确的 f 字符串写法？",
+       "opts": [
+        "f\"Hello, {name}!\"",
+        "\"f Hello, {name}!\"",
+        "f\"Hello, name!\"",
+        "\"Hello, {name}!\"f"
+       ],
+       "a": 0,
+       "ex": "f 要紧贴在左引号前面，变量放在花括号里。"
+      },
+      {
+       "t": "single",
+       "stem": "name = \"ada lovelace\"，name.title() 的结果是？",
+       "opts": [
+        "ada lovelace",
+        "ADA LOVELACE",
+        "Ada Lovelace",
+        "Ada lovelace"
+       ],
+       "a": 2,
+       "ex": "title() 把每个单词首字母大写、其余字母小写，两个单词都处理。"
+      },
+      {
+       "t": "single",
+       "stem": "想把用户输入的名字统一转成小写再存储，用哪个方法？",
+       "opts": [
+        "title()",
+        "upper()",
+        "lower()",
+        "strip()"
+       ],
+       "a": 2,
+       "ex": "教材：用户通常不会按你期望的大小写输入，所以先 lower() 存起来，显示时再转成合适的形式。"
+      },
+      {
+       "t": "single",
+       "stem": "print(\"Languages:\\nPython\\nC\") 会输出几行？",
+       "opts": [
+        "1 行",
+        "2 行",
+        "3 行",
+        "4 行"
+       ],
+       "a": 2,
+       "ex": "两个 \\n 把字符串分成三段：Languages、Python、C，共 3 行。"
+      },
+      {
+       "t": "single",
+       "stem": "\\t 在字符串里表示？",
+       "opts": [
+        "换行符",
+        "制表符",
+        "退格",
+        "回车"
+       ],
+       "a": 1,
+       "ex": "\\t = tab 制表符，\\n = newline 换行符。"
+      },
+      {
+       "t": "single",
+       "stem": "关于方法，下列说法正确的是？",
+       "opts": [
+        "调用方法会直接修改原变量",
+        "方法返回一个新字符串，原变量不变",
+        "方法必须传参数",
+        "方法只能用大写字母"
+       ],
+       "a": 1,
+       "ex": "字符串是不可变类型，title()/upper() 等只是返回新字符串；想保留结果必须重新赋值。"
+      },
+      {
+       "t": "judge",
+       "stem": "字符串 \"python\" 和 \"python \"（末尾有空格）是两个不同的字符串。",
+       "a": true,
+       "ex": "空格是字符串内容的一部分，比较时会被判定为不同——这正是登录校验容易踩的坑。"
+      },
+      {
+       "t": "judge",
+       "stem": "变量名 name 和字符串 \"name\" 是一回事。",
+       "a": false,
+       "ex": "name 是变量名，\"name\" 是一个由 4 个字符组成的字符串，完全不同的东西。"
+      },
+      {
+       "t": "judge",
+       "stem": "f\"{x}\" 里的花括号可以写表达式，例如 {x.title()}。",
+       "a": true,
+       "ex": "教材示例就是 f\"Hello, {full_name.title()}!\"，花括号里可以调用方法。"
+      },
+      {
+       "t": "fill",
+       "q": "\"ada lovelace\".title() 的结果是：{}",
+       "a": [
+        "Ada Lovelace"
+       ],
+       "ex": "首字母大写、其余小写。"
+      },
+      {
+       "t": "fill",
+       "q": "\"Ada Lovelace\".upper() 的结果是：{}",
+       "a": [
+        "ADA LOVELACE"
+       ],
+       "ex": "upper 全大写。"
+      },
+      {
+       "t": "fill",
+       "q": "\"ADA LOVELACE\".lower() 的结果是：{}",
+       "a": [
+        "ada lovelace"
+       ],
+       "ex": "lower 全小写。"
+      },
+      {
+       "t": "fill",
+       "q": "要拼出 Hello, Ada Lovelace! 且姓名已存在变量 full_name，代码是 print(f\"Hello, {}!\")",
+       "a": [
+        "{full_name.title()}|{full_name}"
+       ],
+       "ex": "花括号里放变量，还可以接 .title() 调整大小写。"
+      },
+      {
+       "t": "fill",
+       "q": "字符串里的换行符写作 {}，制表符写作 \\t。",
+       "a": [
+        "\\n|\\\\n"
+       ],
+       "ex": "\\n = newline 换行；\\t = tab 制表符。注意是反斜杠加字母。"
+      },
+      {
+       "t": "fill",
+       "q": "把变量值插入字符串的写法叫 {} 字符串。",
+       "a": [
+        "f"
+       ],
+       "ex": "f 字符串（f-string），Python 3.6 之后的主流写法。"
+      }
+     ],
+     "no": "2.3"
+    },
+    {
+     "id": "py-2-3b",
+     "idx": 10,
+     "title": "字符串（二）：删空白、删前后缀、引号陷阱",
+     "sub": "教材 2.3 · strip 家族、removeprefix/removesuffix、撇号写错",
+     "points": [
+      {
+       "h": "1. 三个删空白的方法",
+       "list": [
+        "<code>rstrip()</code> 删右端空白，<code>lstrip()</code> 删左端，<code>strip()</code> 两端都删。",
+        "它们只删<b>两端</b>，中间的空白不动。",
+        "返回新字符串，<b>原变量不变</b>；想永久去掉必须重新赋值：<code>name = name.strip()</code>。"
+       ],
+       "code": "favorite = \" python \"\nprint(favorite.rstrip())   # \" python\"\nprint(favorite.lstrip())   # \"python \"\nprint(favorite.strip())    # \"python\"\nfavorite = favorite.strip()  # 永久去掉"
+      },
+      {
+       "h": "2. 删前缀、删后缀",
+       "p": [
+        "<code>\"https://nostarch.com\".removeprefix(\"https://\")</code> → <code>nostarch.com</code>。",
+        "<code>\"python_notes.txt\".removesuffix(\".txt\")</code> → <code>python_notes</code>。",
+        "这两个方法也是返回新值，改原变量要重新赋值。"
+       ]
+      },
+      {
+       "h": "3. 引号里的撇号：SyntaxError 高发区",
+       "p": [
+        "<code>message = 'One of Python's strengths...'</code> 会报 <code>SyntaxError: unterminated string</code>——中间的撇号把字符串提前结束了。",
+        "正确写法：外层换双引号 <code>\"One of Python's strengths...\"</code>，或用转义 <code>\\'</code>。"
+       ]
+      },
+      {
+       "h": "4. 现实里的用途",
+       "p": [
+        "用户输入的用户名、邮箱常带看不见的空格，登录失败八成是它。存库前先 <code>strip()</code>，是所有表单处理的标准动作。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "把 \"  HanBer  \" 彻底清干净。",
+       "code": "name = \"  HanBer  \"\nprint(name.strip())        # HanBer\nname = name.strip()\nprint(name)                # HanBer（变量本身也干净了）",
+       "a": "<b>关键区别：</b>第一句只是打印干净结果，变量还是脏的；第二句才把干净值存回变量。忘了重新赋值是最高频的坑。"
+      },
+      {
+       "q": "这句为什么报错，怎么写对？",
+       "code": "message = 'One of Python's strengths is its diverse community.'",
+       "a": "<b>报 SyntaxError: unterminated string literal。</b>第一个 ' 开始字符串，Python's 里的那个 ' 被当成结束符，后面的内容全乱。改成双引号包住整句，或把撇号写成 \\'。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "要删除字符串右端的空白，用哪个方法？",
+       "opts": [
+        "lstrip()",
+        "rstrip()",
+        "strip()",
+        "removeprefix()"
+       ],
+       "a": 1,
+       "ex": "r = right，rstrip 删右端；lstrip 删左端；strip 两端都删。"
+      },
+      {
+       "t": "single",
+       "stem": "字符串两端都有空白，想一次全删掉，用？",
+       "opts": [
+        "strip()",
+        "rstrip()",
+        "lstrip()",
+        "title()"
+       ],
+       "a": 0,
+       "ex": "strip() 同时删除两端空白，是最常用的一种。"
+      },
+      {
+       "t": "single",
+       "stem": "rstrip() 之后，原变量 favorite_language 的值会怎样？",
+       "opts": [
+        "永久去掉右端空格",
+        "保持不变，只是返回了新字符串",
+        "变成空字符串",
+        "报错"
+       ],
+       "a": 1,
+       "ex": "教材专门强调：这种删除只是暂时的，再次询问变量，字符串还是原样。"
+      },
+      {
+       "t": "single",
+       "stem": "要永久删除变量里的空白，正确做法是？",
+       "opts": [
+        "直接调用 lang.strip() 就行",
+        "lang = lang.strip()",
+        "strip(lang)",
+        "lang.strip() = lang"
+       ],
+       "a": 1,
+       "ex": "必须把方法的返回值重新赋给变量，才能覆盖旧值。"
+      },
+      {
+       "t": "single",
+       "stem": "\"https://nostarch.com\".removeprefix(\"https://\") 的结果是？",
+       "opts": [
+        "nostarch.com",
+        "https://nostarch",
+        "https:/nostarch.com",
+        "报错"
+       ],
+       "a": 0,
+       "ex": "removeprefix 删掉开头匹配的那一段，剩下域名。"
+      },
+      {
+       "t": "single",
+       "stem": "要删掉文件名末尾的 .txt，用哪个方法？",
+       "opts": [
+        "removeprefix()",
+        "removesuffix()",
+        "rstrip()",
+        "strip()"
+       ],
+       "a": 1,
+       "ex": "后缀用 removesuffix；参数要把 \".txt\" 整个写进去。"
+      },
+      {
+       "t": "single",
+       "stem": "message = 'One of Python's strengths is its diverse community.' 会报什么错？",
+       "opts": [
+        "NameError",
+        "SyntaxError: unterminated string literal",
+        "IndentationError",
+        "TypeError"
+       ],
+       "a": 1,
+       "ex": "撇号被当成字符串的结束引号，后面的内容变成了非法代码 → 字符串未结束的语法错误。"
+      },
+      {
+       "t": "single",
+       "stem": "上面那行的正确写法是？",
+       "opts": [
+        "外层改成双引号",
+        "把撇号删掉",
+        "在撇号前加 #",
+        "把字符串拆成两行"
+       ],
+       "a": 0,
+       "ex": "外层用双引号，里面的撇号就是普通字符：\"One of Python's strengths...\"。"
+      },
+      {
+       "t": "single",
+       "stem": "实际程序里，strip 最常用于什么场景？",
+       "opts": [
+        "加密密码",
+        "存储用户输入前清理多余空白",
+        "把数字转成字符串",
+        "生成随机字符串"
+       ],
+       "a": 1,
+       "ex": "教材：这些函数最常用于在存储用户输入前对其进行清理。"
+      },
+      {
+       "t": "single",
+       "stem": "两个看起来一样的用户名登录失败，最可能的原因是？",
+       "opts": [
+        "密码太长",
+        "其中一个带看不见的空格",
+        "Python 版本不对",
+        "变量名拼错"
+       ],
+       "a": 1,
+       "ex": "\"python\" 和 \"python \" 比较不相等，多余空格会导致登录校验失败。"
+      },
+      {
+       "t": "judge",
+       "stem": "lstrip() 只删除左端空白。",
+       "a": true,
+       "ex": "l = left，rstrip 删右，strip 两端。"
+      },
+      {
+       "t": "judge",
+       "stem": "removeprefix() 会直接改掉原字符串。",
+       "a": false,
+       "ex": "和 strip 一样，它返回新字符串，要保留结果必须重新赋值。"
+      },
+      {
+       "t": "fill",
+       "q": "删除字符串左端空白的方法是 {}()。",
+       "a": [
+        "lstrip"
+       ],
+       "ex": "左 = left → lstrip。"
+      },
+      {
+       "t": "fill",
+       "q": "\" python \".strip() 的结果是：{}",
+       "a": [
+        "python"
+       ],
+       "ex": "两端空白都去掉，只剩 python。"
+      },
+      {
+       "t": "fill",
+       "q": "filename = \"python_notes.txt\"，filename.removesuffix(\".txt\") 的结果是：{}",
+       "a": [
+        "python_notes"
+       ],
+       "ex": "只删后缀 .txt。"
+      },
+      {
+       "t": "fill",
+       "q": "删除字符串开头指定内容的方法名是 {}()。",
+       "a": [
+        "removeprefix"
+       ],
+       "ex": "remove + prefix（前缀）。"
+      },
+      {
+       "t": "fill",
+       "q": "把 lang 的空白永久去掉，代码是 lang = lang.{}()",
+       "a": [
+        "strip"
+       ],
+       "ex": "两端都要删，用 strip；只删一端就用 rstrip/lstrip。"
+      },
+      {
+       "t": "fill",
+       "q": "\"report.txt\".removeprefix(\"report\") 的结果是 {}。",
+       "a": [
+        ".txt"
+       ],
+       "ex": "removeprefix 只删开头匹配的部分，剩下的 .txt 会保留——所以它和 removesuffix 不能互换。"
+      }
+     ],
+     "no": "2.3"
+    },
+    {
+     "id": "py-2-4",
+     "idx": 11,
+     "title": "数：整数、浮点、运算顺序",
+     "sub": "教材 2.4 · 整数、浮点数、** 乘方、运算顺序、常量",
+     "points": [
+      {
+       "h": "1. 两种数",
+       "list": [
+        "<b>整数</b> int：<code>2</code>、<code>-3</code>、<code>14_000_000_000</code>。",
+        "<b>浮点数</b> float：带小数点的都算，<code>3.14</code>、<code>2.0</code>。",
+        "整数和浮点混算，结果一定是浮点：<code>1 + 2.0</code> → <code>3.0</code>。"
+       ]
+      },
+      {
+       "h": "2. 运算符",
+       "list": [
+        "<code>+ - * /</code> 加减乘除；<b><code>**</code></b> 是乘方：<code>3 ** 2</code> = 9，<code>10 ** 6</code> = 1000000。",
+        "<b>除法永远返回浮点</b>：<code>6 / 3</code> → <code>2.0</code>，不是 2。",
+        "运算顺序和数学一致：括号 &gt; 乘方 &gt; 乘除 &gt; 加减，同级从左往右。"
+       ]
+      },
+      {
+       "h": "3. 浮点数算不准是天生的",
+       "p": [
+        "<code>0.1 + 0.2</code> → <code>0.30000000000000004</code>。不是 Python 的错，是所有用二进制存小数的语言共同的问题。",
+        "需要精确金额时不要用 float（用整数分或 Decimal），这是工程常识。"
+       ]
+      },
+      {
+       "h": "4. 数字里可以加下划线",
+       "p": [
+        "<code>14_000_000_000</code> 和 <code>14000000000</code> 完全相等，下划线只是给人看的分组，Python 3.6+ 才支持。"
+       ]
+      },
+      {
+       "h": "5. 一行赋多个变量 + 常量",
+       "list": [
+        "<code>x, y, z = 0, 0, 0</code>：个数必须一一对应，多一个少一个都报 ValueError。",
+        "常量用<b>全大写</b>命名：<code>MAX_CONNECTIONS = 5000</code>；Python 不会阻止你改它，靠约定。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "0.1 + 0.2 为什么不是 0.3？",
+       "code": "print(0.1 + 0.2)   # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))  # 0.3",
+       "a": "<b>二进制存不下 0.1。</b>十进制 0.1 在二进制里是无限循环小数，截断后就有误差，相加误差被放大。显示时可以用 round 或 f 字符串格式化。"
+      },
+      {
+       "q": "算出 2 + 3 * 4 ** 2。",
+       "code": "print(2 + 3 * 4 ** 2)   # 50",
+       "a": "<b>顺序：</b>4 ** 2 = 16 → 3 * 16 = 48 → 2 + 48 = 50。<br>想先算加法就加括号：<code>(2 + 3) * 4 ** 2</code>。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "Python 里表示乘方的运算符是？",
+       "opts": [
+        "^",
+        "**",
+        "//",
+        "%%"
+       ],
+       "a": 1,
+       "ex": "两个星号 ** 才是乘方。^ 在 Python 里是按位异或，别用错。"
+      },
+      {
+       "t": "single",
+       "stem": "4 / 2 的结果是？",
+       "opts": [
+        "2",
+        "2.0",
+        "0",
+        "4"
+       ],
+       "a": 1,
+       "ex": "教材明确：将任意两个数相除，结果总是浮点数，即便能整除。"
+      },
+      {
+       "t": "single",
+       "stem": "0.2 + 0.1 的输出是？",
+       "opts": [
+        "0.3",
+        "0.30000000000000004",
+        "0.30",
+        "报错"
+       ],
+       "a": 1,
+       "ex": "这是经典的浮点数精度问题，教材原文给的输出就是 0.30000000000000004。"
+      },
+      {
+       "t": "single",
+       "stem": "2 + 3 * 4 等于多少？",
+       "opts": [
+        "20",
+        "14",
+        "24",
+        "9"
+       ],
+       "a": 1,
+       "ex": "先乘后加：3*4=12，再加 2 得 14。"
+      },
+      {
+       "t": "single",
+       "stem": "(2 + 3) * 4 等于多少？",
+       "opts": [
+        "14",
+        "20",
+        "24",
+        "9"
+       ],
+       "a": 1,
+       "ex": "括号优先：5*4=20。"
+      },
+      {
+       "t": "single",
+       "stem": "1 + 2.0 的结果是？",
+       "opts": [
+        "3",
+        "3.0",
+        "1.2",
+        "报错"
+       ],
+       "a": 1,
+       "ex": "只要有一个操作数是浮点数，结果就是浮点数。"
+      },
+      {
+       "t": "single",
+       "stem": "关于 14_000_000_000 这种写法，正确的是？",
+       "opts": [
+        "会改变数值大小",
+        "只是方便阅读，Python 忽略下划线",
+        "只能用于浮点数",
+        "会报语法错误"
+       ],
+       "a": 1,
+       "ex": "教材：Python 存储时会忽略下划线，1000 与 1_000 没什么不同。"
+      },
+      {
+       "t": "single",
+       "stem": "Python 里怎么表示“常量”？",
+       "opts": [
+        "用 const 关键字",
+        "用 final 关键字",
+        "把变量名全部大写，作为约定",
+        "Python 不支持常量，所以没法表示"
+       ],
+       "a": 2,
+       "ex": "Python 没有内置常量类型，程序员用全大写字母指出“这个值应始终不变”。"
+      },
+      {
+       "t": "single",
+       "stem": "x, y, z = 0, 0, 0 这句话的意思是？",
+       "opts": [
+        "只给 x 赋值，yz 为 0",
+        "三个变量都赋值为 0",
+        "语法错误",
+        "把 0,0,0 存成一个列表"
+       ],
+       "a": 1,
+       "ex": "按顺序一一对应赋值，三个变量都是 0。"
+      },
+      {
+       "t": "single",
+       "stem": "下列哪个是浮点数？",
+       "opts": [
+        "3",
+        "-7",
+        "3.14",
+        "0"
+       ],
+       "a": 2,
+       "ex": "带小数点的数是浮点数（float）。"
+      },
+      {
+       "t": "judge",
+       "stem": "所有编程语言都存在浮点数算不准的问题。",
+       "a": true,
+       "ex": "教材原话：所有编程语言都存在这种问题，没有什么可担心。"
+      },
+      {
+       "t": "judge",
+       "stem": "2 * 3.0 的结果是整数 6。",
+       "a": false,
+       "ex": "有一个操作数是浮点，结果就是浮点：6.0。"
+      },
+      {
+       "t": "judge",
+       "stem": "在表达式里多加空格会影响计算结果。",
+       "a": false,
+       "ex": "教材：空格不影响 Python 计算表达式的方式，只是为了让人读得清楚。"
+      },
+      {
+       "t": "judge",
+       "stem": "1_000 和 1000 在 Python 里是同一个值。",
+       "a": true,
+       "ex": "下划线只是分组符号，存储时被忽略。"
+      },
+      {
+       "t": "fill",
+       "q": "3 ** 3 的结果是：{}",
+       "a": [
+        "27"
+       ],
+       "ex": "3 的三次方 = 27。"
+      },
+      {
+       "t": "fill",
+       "q": "10 ** 6 的结果是：{}",
+       "a": [
+        "1000000"
+       ],
+       "ex": "10 的 6 次方，1 后面 6 个 0。"
+      },
+      {
+       "t": "fill",
+       "q": "3 / 2 的结果是：{}",
+       "a": [
+        "1.5"
+       ],
+       "ex": "除法结果一定是浮点数。"
+      },
+      {
+       "t": "fill",
+       "q": "6 / 3 的结果是：{}",
+       "a": [
+        "2.0"
+       ],
+       "ex": "能整除也照样是浮点，写成 2.0 而不是 2。"
+      },
+      {
+       "t": "fill",
+       "q": "3 * 0.1 的结果是：{}",
+       "a": [
+        "0.30000000000000004"
+       ],
+       "ex": "与 0.2+0.1 一样，浮点误差。"
+      },
+      {
+       "t": "fill",
+       "q": "执行 print(14_000_000_000)，输出是：{}",
+       "a": [
+        "14000000000"
+       ],
+       "ex": "下划线不会被打印出来。"
+      },
+      {
+       "t": "fill",
+       "q": "把 x、y、z 都赋成 0，一行代码是 x, y, z = {}。",
+       "a": [
+        "0, 0, 0|0,0,0"
+       ],
+       "ex": "值的个数要与变量个数相同，用逗号隔开。"
+      },
+      {
+       "t": "fill",
+       "q": "表示“最大连接数”的常量，按 Python 约定应写成 {} = 5000。",
+       "a": [
+        "MAX_CONNECTIONS"
+       ],
+       "ex": "常量名全大写，单词间用下划线。"
+      }
+     ],
+     "no": "2.4"
+    },
+    {
+     "id": "py-2-5",
+     "idx": 12,
+     "title": "注释",
+     "sub": "教材 2.5 · # 后面是写给人看的",
+     "points": [
+      {
+       "h": "1. 单行注释",
+       "p": [
+        "用 <b>#</b> 开头，解释器会忽略它后面到行尾的全部内容。",
+        "可以单独占一行，也可以写在代码行尾：<code>x = 1  # 初始值</code>。"
+       ],
+       "code": "# 计算圆的面积\nradius = 3\narea = 3.14 * radius ** 2  # 半径平方再乘 π"
+      },
+      {
+       "h": "2. 注释写什么",
+       "list": [
+        "文件开头写作者、日期、程序功能。",
+        "复杂逻辑写“为什么这么写”，而不是把代码翻译一遍。",
+        "注释要跟着代码改；过时的注释比没有注释更害人。"
+       ]
+      },
+      {
+       "h": "3. 不是注释但常被当注释用",
+       "p": [
+        "三个引号包起来的多行文字，严格说是一个字符串，只是没被赋值、没被使用，效果类似注释。别在正式代码里滥用。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "给一段计算打折价格的代码加注释。",
+       "code": "# 计算折后价：原价 * 折扣\nprice = 199\nrate = 0.8\ndiscount_price = price * rate  # 八折\nprint(discount_price)",
+       "a": "<b>注释分两层：</b>文件/逻辑层面用整行注释，局部说明用行尾注释。注释解释意图，代码本身说明动作。"
+      },
+      {
+       "q": "注释会让程序变慢吗？",
+       "a": "不会。<code>#</code> 后面的内容在解释阶段就被丢掉了，运行时根本不存在。所以“为了提速删注释”是个误解。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "Python 的注释用什么符号开头？",
+       "opts": [
+        "//",
+        "#",
+        "--",
+        "/*"
+       ],
+       "a": 1,
+       "ex": "# 是 Python 的注释符；// 是 C/Java 的风格，在 Python 里是整除运算符。"
+      },
+      {
+       "t": "single",
+       "stem": "注释对程序运行的影响是？",
+       "opts": [
+        "会让程序变慢",
+        "完全被解释器忽略，不影响运行",
+        "会让程序报错",
+        "只在调试时生效"
+       ],
+       "a": 1,
+       "ex": "井号后面的内容解释器直接跳过，既不执行也不占运行时间。"
+      },
+      {
+       "t": "single",
+       "stem": "编写注释的主要目的是？",
+       "opts": [
+        "让代码看起来更长",
+        "说明代码做什么、怎么做",
+        "通过老师检查",
+        "替代变量名"
+       ],
+       "a": 1,
+       "ex": "教材 2.5.2：阐述代码要做什么，以及是如何做的。"
+      },
+      {
+       "t": "judge",
+       "stem": "程序很简单，就完全不需要写注释。",
+       "a": false,
+       "ex": "教材建议从现在开始养成写注释的习惯；太简单就在开头写姓名、日期和功能。"
+      },
+      {
+       "t": "judge",
+       "stem": "为了让程序更快，应该把注释都删掉。",
+       "a": false,
+       "ex": "注释被解释器忽略，不影响运行速度。删注释只会让以后维护更痛苦。"
+      },
+      {
+       "t": "fill",
+       "q": "Python 的注释符号是：{}",
+       "a": [
+        "#|＃"
+       ],
+       "ex": "井号，全角半角都行（但代码里建议半角）。"
+      },
+      {
+       "t": "fill",
+       "q": "文件开头的一段注释，通常写作者姓名、日期和程序的{}。",
+       "a": [
+        "功能|用途"
+       ],
+       "ex": "教材练习 2.11 的建议。"
+      },
+      {
+       "t": "judge",
+       "stem": "注释只能单独占一行，写在代码后面会报错。",
+       "a": false,
+       "ex": "行尾注释是合法的：x = 1  # 初始值。解释器只忽略 # 到行尾的内容。"
+      },
+      {
+       "t": "single",
+       "stem": "下面哪一行是注释？",
+       "opts": [
+        "# 计算总和",
+        "print(\"#\")",
+        "\"#\"",
+        "x = #"
+       ],
+       "a": 0,
+       "ex": "# 只有在字符串外面、且在一行开头或代码后面，才是注释；包在引号里就是普通字符。"
+      },
+      {
+       "t": "judge",
+       "stem": "用三个引号包起来的多行文字严格说是字符串，不是注释，但常被拿来当多行说明。",
+       "a": true,
+       "ex": "Python 没有多行注释语法；三个引号的字符串没被使用，效果等同注释。"
+      }
+     ],
+     "no": "2.5"
+    },
+    {
+     "id": "py-2-6",
+     "idx": 13,
+     "title": "Python 之禅",
+     "sub": "教材 2.6 · import this 的十九条，先记最常用的几条",
+     "points": [
+      {
+       "h": "1. 怎么看到它",
+       "p": [
+        "在解释器里执行 <code>import this</code>，会打印 Tim Peters 写的《Python 之禅》（PEP 20）。"
+       ],
+       "code": "<span class=\"out\">&gt;&gt;&gt;</span> import this\nThe Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nReadability counts."
+      },
+      {
+       "h": "2. 四条最常用的",
+       "list": [
+        "<b>Beautiful is better than ugly</b>：代码要好看——对齐、留白、命名清楚。",
+        "<b>Explicit is better than implicit</b>：别玩隐式魔法，把意图写明白。",
+        "<b>Simple is better than complex</b>：能简单就别复杂。",
+        "<b>Readability counts</b>：可读性很重要，代码是给人看的。"
+       ]
+      },
+      {
+       "h": "3. 另外两条常被引用",
+       "list": [
+        "<b>Errors should never pass silently</b>：错误不该被悄悄吞掉——别写空的 try/except。",
+        "<b>Now is better than never</b>：先动手做，别等“完美方案”。"
+       ]
+      },
+      {
+       "h": "4. 它不是语法规定",
+       "p": [
+        "违反了不会报错，它是风格准则。真正强制的是 PEP 8 编码规范，之禅是它背后的精神。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "“Readability counts.” 在代码里怎么体现？",
+       "a": "<b>三件事：</b>变量名有意义（<code>student_name</code> 而不是 <code>x</code>）；运算符两边留空格；一行别塞太多逻辑。别人（包括三个月后的你）能一眼看懂，就是可读性。"
+      },
+      {
+       "q": "“Errors should never pass silently.” 反例是什么？",
+       "code": "try:\n    price = int(input())\nexcept:\n    pass          # 错误被吞掉了，后面全乱",
+       "a": "<b>空的 except 是典型反例。</b>出错时程序假装没事，问题被推到很远才爆。至少打印错误、给默认值，或者让它正常抛出。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "查看《Python 之禅》的命令是？",
+       "opts": [
+        "import zen",
+        "import this",
+        "print(this)",
+        "from python import zen"
+       ],
+       "a": 1,
+       "ex": "在解释器里执行 import this，会打印整篇禅。"
+      },
+      {
+       "t": "single",
+       "stem": "“Beautiful is better than ugly.” 的意思是？",
+       "opts": [
+        "漂亮的人比丑的人强",
+        "代码应写得优雅漂亮，好的方案令人心生敬意",
+        "界面要好看",
+        "丑的代码必须删除"
+       ],
+       "a": 1,
+       "ex": "教材解释：设计良好、高效而漂亮的解决方案会让程序员心生敬意。"
+      },
+      {
+       "t": "single",
+       "stem": "“Simple is better than complex.” 的意思是？",
+       "opts": [
+        "简单方案永远正确",
+        "两个方案都可行时，选简单的那个",
+        "复杂问题不用管",
+        "不要写复杂代码"
+       ],
+       "a": 1,
+       "ex": "简单方案更容易维护，也更容易被改进。"
+      },
+      {
+       "t": "single",
+       "stem": "“Readability counts.” 要求你？",
+       "opts": [
+        "代码要写得短",
+        "复杂代码必须写有益的注释，让代码易于理解",
+        "变量名尽量短",
+        "把代码打印出来读"
+       ],
+       "a": 1,
+       "ex": "可读性很重要：项目涉及复杂代码时，一定要写注释。"
+      },
+      {
+       "t": "single",
+       "stem": "“Now is better than never.” 强调的是？",
+       "opts": [
+        "今天必须写完",
+        "不要追求完美，先写出能跑的代码再改进",
+        "永远不要推迟",
+        "现在学比以后学好"
+       ],
+       "a": 1,
+       "ex": "教材：不要企图编写完美无缺的代码，先写行之有效的，再决定改进还是换方向。"
+      },
+      {
+       "t": "judge",
+       "stem": "《Python 之禅》是 Tim Peters 写的。",
+       "a": true,
+       "ex": "教材原文：Python 社区的理念都包含在 Tim Peters 撰写的“Python 之禅”中。"
+      },
+      {
+       "t": "fill",
+       "q": "在解释器里执行 {} 可以查看 Python 之禅。",
+       "a": [
+        "import this"
+       ],
+       "ex": "两条单词，中间一个空格。"
+      },
+      {
+       "t": "single",
+       "stem": "“Errors should never pass silently.” 的意思是？",
+       "opts": [
+        "错误不该被悄悄忽略",
+        "不要写异常处理",
+        "一出错就立刻退出",
+        "错误越少越好"
+       ],
+       "a": 0,
+       "ex": "别用空的 except 把异常吞掉。要处理就明确处理，要抛出就让它抛。"
+      },
+      {
+       "t": "fill",
+       "q": "《Python 之禅》由 {} 写进 PEP 20。",
+       "a": [
+        "Tim Peters|蒂姆·彼得斯|Tim Peters（蒂姆·彼得斯）"
+       ],
+       "ex": "Tim Peters 是 CPython 的核心开发者之一，这十九条是他的风格总结。"
+      },
+      {
+       "t": "judge",
+       "stem": "《Python 之禅》是语法规则，违反了就会报错。",
+       "a": false,
+       "ex": "它是编码风格准则，违反不报错。真正的强制规范是 PEP 8，之禅是 PEP 8 的思想来源。"
+      }
+     ],
+     "no": "2.6"
+    },
+    {
+     "id": "py-2-7",
+     "idx": 14,
+     "title": "本章练习（练习 2-1 ~ 2-12）",
+     "sub": "教材 2.7 · 十二道课后练习，边写边对照",
+     "points": [
+      {
+       "h": "练习清单",
+       "list": [
+        "2-1 简单消息、2-2 多条简单消息：变量赋值与重新赋值。",
+        "2-3 个性化消息、2-4 调整大小写：f 字符串 + title/upper/lower。",
+        "2-5 / 2-6 名言：两个变量拼一句话，注意引号。",
+        "2-7 删除空白：lstrip / rstrip / strip 三种结果。",
+        "2-8 数字 8、2-9 最喜欢的数：四种运算凑 8 + f 字符串。",
+        "2-10 添加注释、2-11 禅意：注释规范与 import this。"
+       ]
+      },
+      {
+       "h": "写练习的规矩",
+       "p": [
+        "每道题都真跑一遍；输出和书上的示例不一致时，先自己找原因，再看参考写法。",
+        "代码里的引号统一用英文半角；中文标点会让整份文件报 SyntaxError。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "练习 2-3 的参考写法。",
+       "code": "name = \"Eric\"\nprint(f\"Hello {name}, would you like to learn some Python today?\")",
+       "a": "<b>要点：</b>名字存变量，句子用 f 字符串；逗号、问号都是英文半角。输出：Hello Eric, would you like to learn some Python today?"
+      },
+      {
+       "q": "练习 2-8：用四种运算都得到 8。",
+       "code": "print(5 + 3)\nprint(10 - 2)\nprint(2 * 4)\nprint(16 / 2)",
+       "a": "<b>四行输出：</b>8 / 8 / 8 / 8.0。<br>除法永远给浮点，所以最后一个是 8.0 而不是 8——这是 2.4 的知识点在练习里的复现。"
+      }
+     ],
+     "items": [
+      {
+       "t": "code",
+       "q": "练习 2.3 个性化消息：用变量表示一个人的名字，打印 Hello Eric, would you like to learn some Python today?（名字用 title 处理）。",
+       "ref": "name = \"eric\"\nmessage = f\"Hello {name.title()}, would you like to learn some Python today?\"\nprint(message)",
+       "note": "注意逗号、问号的位置；f 要紧贴引号。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2.4 调整名字的大小写：用变量表示一个人名，分别以全小写、全大写、首字母大写三种方式打印。",
+       "ref": "name = \"Ada Lovelace\"\nprint(name.lower())\nprint(name.upper())\nprint(name.title())",
+       "note": "三个方法各打印一次，注意输出顺序：小写、大写、首字母大写。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2.5 / 2.6 名言：用变量 famous_person 存人名，message 存整句名言，再打印（名言要带引号）。",
+       "ref": "famous_person = \"Albert Einstein\"\nmessage = f'{famous_person} once said, \"A person who never made a mistake never tried anything new.\"'\nprint(message)",
+       "note": "外层用单引号，人名用 f 字符串插进去，名言本身的双引号就能原样保留。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2.7 删除空白人名：人名前后带空白，分别用 lstrip()、rstrip()、strip() 处理并打印三种结果。",
+       "ref": "name = \"\\tAda Lovelace  \"\nprint(name.lstrip())\nprint(name.rstrip())\nprint(name.strip())",
+       "note": "\\t 也是空白，lstrip 会把它一起删掉；对比三次输出就能看出区别。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2.9 数字 8：写 4 条 print，分别用 +、-、*、/ 得到 8。",
+       "ref": "print(5 + 3)\nprint(10 - 2)\nprint(2 * 4)\nprint(16 / 2)",
+       "note": "输出 4 行：8、8、8、8.0。最后一行是浮点，属于正常现象。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2.10 最喜欢的数：用变量存你最喜欢的数，用 f 字符串拼一句话打印出来。",
+       "ref": "favorite_number = 7\nmessage = f\"我最喜欢的数字是 {favorite_number}！\"\nprint(message)",
+       "note": "先存变量，再拼消息，最后打印——教材示范的三步结构。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2-10 添加注释：选一个你写过的程序，在开头加一段注释（作者、日期、功能），再给关键行加行尾注释。",
+       "ref": "# 作者：HanBer\n# 日期：2026-12-02\n# 功能：打印问候语\n\nname = \"Eric\"  # 收件人\nprint(f\"Hello {name}!\")  # 问候",
+       "note": "检查点：开头注释三行齐全；至少一行行尾注释；注释描述的是意图不是废话。"
+      },
+      {
+       "t": "code",
+       "q": "练习 2-11 Python 之禅：在解释器里执行 import this，挑一条你最有感觉的写下来，并用自己的话解释。",
+       "ref": "# >>> import this\n# 例：Simple is better than complex.\n# 我的理解：能用三行写清楚的，就不要写成三十行。",
+       "note": "这题不要求代码，要求你能说清一条原则在写代码时具体意味着什么。"
+      },
+      {
+       "t": "single",
+       "stem": "练习 2-1 简单消息要求你做什么？",
+       "opts": [
+        "把一条消息赋给变量 message 并打印",
+        "打印 Hello World",
+        "计算 1 + 1",
+        "安装 Python"
+       ],
+       "a": 0,
+       "ex": "先赋值、再 print；重点是理解 print(message) 打印的是值。"
+      },
+      {
+       "t": "fill",
+       "q": "练习 2-2 多条简单消息：message 先赋 A 并打印，再赋 B 再打印，屏幕上一共 {} 行。",
+       "a": [
+        "两|2"
+       ],
+       "ex": "赋值两次、打印两次，旧值被覆盖，所以只留下 A、B 两行。"
+      },
+      {
+       "t": "fill",
+       "q": "练习 2-8 用四种运算凑 8，第一条可以写成 print(5 {} 3)。",
+       "a": [
+        "+"
+       ],
+       "ex": "5 + 3 = 8；另外三条分别用 -、*、/ 各凑一次。"
+      },
+      {
+       "t": "fill",
+       "q": "练习 2-4 三个方法：title() 首字母大写、upper() 全大写、{}() 全小写。",
+       "a": [
+        "lower"
+       ],
+       "ex": "lower 是 lower()，不是 lowerCase()；方法名全小写。"
+      },
+      {
+       "t": "fill",
+       "q": "练习 2-7 删空白：左端 lstrip()、右端 rstrip()、两端 {}()。",
+       "a": [
+        "strip"
+       ],
+       "ex": "三个方法都是返回新字符串，想永久生效必须重新赋值。"
+      },
+      {
+       "t": "single",
+       "stem": "练习 2-8 的四条 print 里，哪一条会输出 8.0 而不是 8？",
+       "opts": [
+        "print(16 / 2)",
+        "print(10 - 2)",
+        "print(2 * 4)",
+        "print(5 + 3)"
+       ],
+       "a": 0,
+       "ex": "除法永远返回浮点，所以 16 / 2 = 8.0；想得整数用 16 // 2。"
+      },
+      {
+       "t": "judge",
+       "stem": "练习 2-11 的 import this 打印的是语法规则，违反就会报错。",
+       "a": false,
+       "ex": "它打印的是风格准则（PEP 20），违反不报错；强制规范是 PEP 8。"
+      }
+     ],
+     "no": "2.7"
+    }
+   ]
+  },
+  {
+   "name": "作业与测验",
+   "lessons": [
+    {
+     "id": "hw-a",
+     "idx": 15,
+     "title": "第 1 章综合作业",
+     "sub": "起步部分 12 题，全对再进第 2 章",
+     "points": [
+      {
+       "h": "本卷考什么",
+       "list": [
+        "版本与命令（python3 / python）、提示符、PATH。",
+        "VS Code 的扩展、打开文件夹、保存。",
+        "写、存、跑：Ctrl+F5 与终端两条路径。",
+        "traceback 从下往上读，NameError / SyntaxError 分清。"
+       ]
+      },
+      {
+       "h": "易错点",
+       "p": [
+        "macOS 上敲 <code>python</code> 报 command not found 是正常的，要用 <code>python3</code>。",
+        "改了代码不保存就运行，看到的永远是旧结果。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "python: command not found 怎么排查？",
+       "a": "<b>①</b> 确认装的是 Python 3：macOS 用 <code>python3 --version</code>；<b>②</b> Windows 检查安装时是否勾了 Add to PATH；<b>③</b> 实在不行用完整路径或重装勾选 PATH。"
+      },
+      {
+       "q": "程序没输出，按什么顺序查？",
+       "a": "<b>①</b> 保存了吗；<b>②</b> 有没有 print；<b>③</b> print 是否被注释；<b>④</b> 运行的是不是当前这个文件（终端路径）。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "下面哪个文件名最符合教材的命名约定？",
+       "opts": [
+        "SimpleMessage.py",
+        "simple message.py",
+        "simple_message.py",
+        "1_simple.py"
+       ],
+       "a": 2,
+       "ex": "小写字母 + 下划线，不用空格、不以数字开头。"
+      },
+      {
+       "t": "single",
+       "stem": "程序输出 Hello Python world!，但你看到的是 Hello python world!，最可能的原因是？",
+       "opts": [
+        "Python 版本太旧",
+        "字符串里大小写写错了",
+        "没装 VS Code",
+        "print 拼错了"
+       ],
+       "a": 1,
+       "ex": "Python 不会自动改大小写，输出与字符串内容完全一致。"
+      },
+      {
+       "t": "single",
+       "stem": "执行时出现 “python: command not found”（或“不是内部或外部命令”），说明？",
+       "opts": [
+        "代码写错了",
+        "Python 没安装，或安装时没加入 PATH",
+        "文件没保存",
+        "引号不配对"
+       ],
+       "a": 1,
+       "ex": "这是环境问题，不是代码问题。Windows 安装时忘记勾 Add Python to PATH 最常见。"
+      },
+      {
+       "t": "single",
+       "stem": "程序能运行但没有任何输出，先检查什么？",
+       "opts": [
+        "显卡驱动",
+        "print 有没有写、括号和引号是否完整",
+        "显示器亮度",
+        "Python 许可证"
+       ],
+       "a": 1,
+       "ex": "先确认真的有 print 语句，且括号、引号配对，代码没有缩进到不该缩进的地方。"
+      },
+      {
+       "t": "judge",
+       "stem": "一个 .py 文件里只能有一条 print 语句。",
+       "a": false,
+       "ex": "可以有任意多条，按从上到下的顺序依次执行。"
+      },
+      {
+       "t": "judge",
+       "stem": "运行程序报错时，先改代码再读报错信息，效率更高。",
+       "a": false,
+       "ex": "先读 traceback：它会说出错的行号和错误类型，能省掉大量瞎猜。"
+      },
+      {
+       "t": "fill",
+       "q": "执行 print(\"Hello Python world!\") 的输出是：{}",
+       "a": [
+        "Hello Python world!"
+       ],
+       "ex": "原样输出字符串内容，不含引号。"
+      },
+      {
+       "t": "fill",
+       "q": "message = \"你好，Python\"；print(message) 的输出是：{}",
+       "a": [
+        "你好，Python|你好,Python"
+       ],
+       "ex": "print 打印变量指向的值。"
+      },
+      {
+       "t": "fill",
+       "q": "程序里想把一句话打印两次，最直接的办法是写两条 {} 语句。",
+       "a": [
+        "print|print()"
+       ],
+       "ex": "也可以写循环，但这一章还没学，两条 print 最简单。"
+      },
+      {
+       "t": "fill",
+       "q": "Python 交互式解释器的提示符是三个{}符号。",
+       "a": [
+        ">|＞"
+       ],
+       "ex": "&gt;&gt;&gt;，也就是三个大于号。"
+      },
+      {
+       "t": "fill",
+       "q": "在 macOS 终端里从主目录进入桌面的 python_work，命令是 cd ~/{}。",
+       "a": [
+        "Desktop/python_work|Desktop/python_work/"
+       ],
+       "ex": "~ 是主目录，Desktop/python_work 是相对路径。"
+      },
+      {
+       "t": "judge",
+       "stem": "分清 >>> 和 $ / C:\\> 的区别，是判断“现在敲的是 Python 还是 shell”的关键。",
+       "a": true,
+       "ex": "提示符错了，敲什么都会报错——这是新手最常见的“玄学报错”来源。"
+      }
+     ],
+     "no": "A"
+    },
+    {
+     "id": "hw-b",
+     "idx": 16,
+     "title": "字符串专项作业",
+     "sub": "2.3 全考点 14 题：大小写、f 字符串、strip、引号",
+     "points": [
+      {
+       "h": "本卷考什么",
+       "list": [
+        "title / upper / lower 的区别与返回值。",
+        "f 字符串的写法，花括号里能放什么。",
+        "lstrip / rstrip / strip，临时删除与永久删除。",
+        "removeprefix / removesuffix。",
+        "单引号里的撇号导致 SyntaxError。"
+       ]
+      },
+      {
+       "h": "一句话记法",
+       "p": [
+        "所有字符串方法都<b>返回新字符串</b>，想保留结果必须重新赋值；想删中间的空格，这些方法都做不到。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "\"ADA lovelace\".title() 和 \"ADA lovelace\".lower() 各是什么？",
+       "a": "<b>title：</b>Ada Lovelace（每个词首字母大写，其余转小写）；<b>lower：</b>ada lovelace。<br>title 会把 ADA 也压成 Ada，这是它和 capitalize 的区别。"
+      },
+      {
+       "q": "用户输入 \" HanBer \" 登录失败，怎么处理？",
+       "code": "raw = \" HanBer \"\nuser = raw.strip()\nprint(f\"[{user}]\")   # [HanBer]",
+       "a": "<b>存库/比较前先 strip。</b>方括号是为了看清两端到底干不干净——空白是最看不见的 bug。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "name = \"ERIC\"，想输出 Hello Eric, would you like to learn some Python today? 应该用？",
+       "opts": [
+        "name.lower()",
+        "name.upper()",
+        "name.title()",
+        "name.strip()"
+       ],
+       "a": 2,
+       "ex": "Eric 是首字母大写，所以用 title()；若用 lower() 会变成 eric。"
+      },
+      {
+       "t": "single",
+       "stem": "变量 famous_person = \"Albert Einstein\"，要拼出带引号的名言，最合适的写法是？",
+       "opts": [
+        "用单引号包住整句，里面用双引号表示名言",
+        "用双引号包住整句，里面的双引号加反斜杠转义",
+        "不能用引号",
+        "把名言拆成两个变量"
+       ],
+       "a": 0,
+       "ex": "外层单引号、内层双引号最省事：'Albert Einstein once said, \"...\"'。"
+      },
+      {
+       "t": "single",
+       "stem": "人名 \"  ada lovelace  \"（前后都有空格），要输出干净的名字，用？",
+       "opts": [
+        "strip()",
+        "title()",
+        "removeprefix()",
+        "replace()"
+       ],
+       "a": 0,
+       "ex": "strip() 删两端空白，再 .title() 还能顺带调大小写：name.strip().title()。"
+      },
+      {
+       "t": "single",
+       "stem": "filename = \"python_notes.txt\"，想只显示 python_notes，正确写法是？",
+       "opts": [
+        "filename.rstrip(\".txt\")",
+        "filename.removesuffix(\".txt\")",
+        "filename.strip(\".txt\")",
+        "filename.removeprefix(\"python\")"
+       ],
+       "a": 1,
+       "ex": "按后缀删除用 removesuffix，参数包含点。"
+      },
+      {
+       "t": "single",
+       "stem": "下列哪一句会报语法错误？",
+       "opts": [
+        "print(\"It's fine\")",
+        "print('It is fine')",
+        "print('It's fine')",
+        "print(\"It\\'s fine\")"
+       ],
+       "a": 2,
+       "ex": "第三句外层单引号，里面又有撇号，字符串被提前截断 → SyntaxError。"
+      },
+      {
+       "t": "single",
+       "stem": "要把一句话里的换行保留、每行开头再缩进一格，应该？",
+       "opts": [
+        "只用 \\n",
+        "\\n 后面接 \\t",
+        "只用 \\t",
+        "用 strip()"
+       ],
+       "a": 1,
+       "ex": "\\n 换行、\\t 缩进，组合写：\"A\\n\\tB\\n\\tC\"。"
+      },
+      {
+       "t": "judge",
+       "stem": "f 字符串的花括号里只能放变量名，不能调用方法。",
+       "a": false,
+       "ex": "可以写 {full_name.title()} 这样的方法调用，教材示例就是。"
+      },
+      {
+       "t": "judge",
+       "stem": "upper() 之后不重新赋值，原变量的值仍然是原来的大小写。",
+       "a": true,
+       "ex": "字符串方法都返回新字符串，原变量不变。"
+      },
+      {
+       "t": "fill",
+       "q": "name = \"ada lovelace\"，print(name.title()) 输出：{}",
+       "a": [
+        "Ada Lovelace"
+       ],
+       "ex": "每个单词首字母大写。"
+      },
+      {
+       "t": "fill",
+       "q": "print(\"Hello, \" + name + \"!\") 这种拼法，用 f 字符串写是 print(f\"Hello, {}!\")",
+       "a": [
+        "{name}"
+       ],
+       "ex": "f 字符串里变量放花括号。"
+      },
+      {
+       "t": "fill",
+       "q": "\"\\tPython\" 打印时，Python 前面会多出一个{}。",
+       "a": [
+        "制表符|缩进|tab|Tab"
+       ],
+       "ex": "\\t 就是制表符，视觉上是一个缩进。"
+      },
+      {
+       "t": "fill",
+       "q": "name = \"  bob  \"，name.strip() 的结果是：{}",
+       "a": [
+        "bob"
+       ],
+       "ex": "两端空白清掉。"
+      },
+      {
+       "t": "single",
+       "stem": "\"Ada\".lower().title() 的结果是？",
+       "opts": [
+        "Ada",
+        "ADA",
+        "ada",
+        "Ada ada"
+       ],
+       "a": 0,
+       "ex": "先 lower 得到 ada，再 title 得到 Ada。方法可以链式调用，从左往右依次执行。"
+      },
+      {
+       "t": "judge",
+       "stem": "title() 会把 \"ADA LOVELACE\" 变成 \"Ada Lovelace\"（其余字母转小写）。",
+       "a": true,
+       "ex": "title 不只是首字母大写，它还会把词内其他字母压成小写，所以全大写输入也能得到规范结果。"
+      }
+     ],
+     "no": "B"
+    },
+    {
+     "id": "hw-c",
+     "idx": 17,
+     "title": "数字专项作业",
+     "sub": "2.4 全考点 14 题：乘方、浮点、运算顺序、常量",
+     "points": [
+      {
+       "h": "本卷考什么",
+       "list": [
+        "<code>**</code> 乘方，<code>10 ** 6</code> 这类速算。",
+        "除法永远返回浮点：<code>6 / 3</code> → 2.0。",
+        "<code>0.1 + 0.2</code> 的浮点误差。",
+        "下划线分组、一行赋多值、全大写常量。"
+       ]
+      },
+      {
+       "h": "易错点",
+       "p": [
+        "把 <code>**</code> 写成 <code>^</code>：Python 里 <code>^</code> 是按位异或，<code>2 ^ 3</code> = 1，不是 8。",
+        "以为除法能得整数：想整除用 <code>//</code>。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "2 ^ 3 和 2 ** 3 分别是多少？",
+       "a": "<b>2 ** 3 = 8</b>（乘方）；<b>2 ^ 3 = 1</b>（按位异或）。这是从别的语言转过来最容易踩的坑。"
+      },
+      {
+       "q": "怎么让 16 / 2 输出 8 而不是 8.0？",
+       "code": "print(16 // 2)   # 8\nprint(int(16 / 2))  # 8",
+       "a": "整除用 <code>//</code>；或者先除再 int 取整。<b>但要注意</b> int() 是截断不是四舍五入，3.9 会变 3。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "练习 2.9 要求用四种运算都得到 8，下列哪组是对的？",
+       "opts": [
+        "5+3、10-2、2*4、16/2",
+        "5+2、10-3、2*4、8/1",
+        "4+4、9-2、3*3、8/2",
+        "6+2、10-2、2*3、16/4"
+       ],
+       "a": 0,
+       "ex": "加 5+3=8，减 10-2=8，乘 2*4=8，除 16/2=8.0（除法结果是浮点，但显示仍是 8.0）。"
+      },
+      {
+       "t": "single",
+       "stem": "print(16 / 2) 会输出？",
+       "opts": [
+        "8",
+        "8.0",
+        "4",
+        "报错"
+       ],
+       "a": 1,
+       "ex": "除法永远返回浮点数，所以是 8.0 而不是 8。"
+      },
+      {
+       "t": "single",
+       "stem": "favorite = 7，想打印 “我最喜欢的数字是 7”，正确的是？",
+       "opts": [
+        "print(\"我最喜欢的数字是 favorite\")",
+        "print(f\"我最喜欢的数字是 {favorite}\")",
+        "print(\"我最喜欢的数字是 \" + 7)",
+        "print(\"我最喜欢的数字是 {favorite}\")"
+       ],
+       "a": 1,
+       "ex": "f 字符串才能把变量值插进去；第三项字符串加数字会 TypeError。"
+      },
+      {
+       "t": "single",
+       "stem": "2 ** 10 等于？",
+       "opts": [
+        "20",
+        "100",
+        "1024",
+        "1000"
+       ],
+       "a": 2,
+       "ex": "2 的 10 次方 = 1024。"
+      },
+      {
+       "t": "single",
+       "stem": "print(0.1 + 0.1) 输出？",
+       "opts": [
+        "0.2",
+        "0.20000000000000001",
+        "0.1",
+        "1"
+       ],
+       "a": 0,
+       "ex": "这一组刚好能精确表示，输出就是 0.2；0.2+0.1 才会出现长尾。"
+      },
+      {
+       "t": "single",
+       "stem": "下列表达式结果不是浮点数的是？",
+       "opts": [
+        "4 / 2",
+        "1 + 2.0",
+        "2 * 3.0",
+        "2 ** 3"
+       ],
+       "a": 3,
+       "ex": "2**3 = 8，两个操作数都是整数，结果是整数；其余三个都涉及除法或浮点。"
+      },
+      {
+       "t": "judge",
+       "stem": "x, y = 1 会报错，因为变量和值的个数不相同。",
+       "a": true,
+       "ex": "教材：只要变量数和值的个数相同，Python 就能正确赋值；不相同就报 ValueError。"
+      },
+      {
+       "t": "judge",
+       "stem": "常量 MAX_CONNECTIONS 一旦定义，Python 就会阻止你修改它。",
+       "a": false,
+       "ex": "Python 没有内置常量类型，全大写只是给程序员的约定，技术上仍可改。"
+      },
+      {
+       "t": "fill",
+       "q": "2 ** 5 的结果是：{}",
+       "a": [
+        "32"
+       ],
+       "ex": "2 的五次方 = 32。"
+      },
+      {
+       "t": "fill",
+       "q": "(1 + 2) * 3 的结果是：{}",
+       "a": [
+        "9"
+       ],
+       "ex": "括号先算，3*3=9；不写括号则是 1+6=7。"
+      },
+      {
+       "t": "fill",
+       "q": "1_000_000 打印出来是：{}",
+       "a": [
+        "1000000"
+       ],
+       "ex": "下划线不打印。"
+      },
+      {
+       "t": "fill",
+       "q": "把圆周率近似值 3.14 存成常量，按约定变量名写作 {} = 3.14。",
+       "a": [
+        "PI|Pi"
+       ],
+       "ex": "常量全大写；多个单词用下划线，如 MAX_SPEED。"
+      },
+      {
+       "t": "single",
+       "stem": "print(4 ** 0.5) 的结果是？",
+       "opts": [
+        "2.0",
+        "2",
+        "0.5",
+        "4.0"
+       ],
+       "a": 0,
+       "ex": "4 的 0.5 次方就是开平方；乘方结果带浮点，所以是 2.0 不是 2。"
+      },
+      {
+       "t": "fill",
+       "q": "常量名按约定全部用{}字母，例如 MAX_CONNECTIONS。",
+       "a": [
+        "大写|大写字母"
+       ],
+       "ex": "全大写是“这是常量、别改我”的约定；Python 本身不会阻止修改。"
+      }
+     ],
+     "no": "C"
+    },
+    {
+     "id": "hw-d",
+     "idx": 18,
+     "title": "第 1–2 章综合测验",
+     "sub": "20 题混考，80 分以上算过关",
+     "points": [
+      {
+       "h": "考什么",
+       "list": [
+        "第 1 章：命令、提示符、运行方式、traceback。",
+        "第 2 章：变量命名、字符串方法、f 字符串、数字与运算顺序、注释。"
+       ]
+      },
+      {
+       "h": "答题建议",
+       "list": [
+        "先做有把握的，填空注意大小写和单位（8 与 8.0 不同）。",
+        "拿不准的题先在纸上跑一遍代码逻辑，别凭感觉。"
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "q": "综合题示例：message = \"A\" → print(message) → message = \"B\" → print(message)，输出什么？",
+       "a": "<b>两行：</b>A 然后 B。变量被重新赋值后指向新值；旧值不会被“记住”。"
+      },
+      {
+       "q": "综合题示例：2 + 3 * 4 ** 2 等于？",
+       "a": "<b>50。</b>先乘方 16，再乘 3 得 48，最后加 2。同级运算从左往右。"
+      }
+     ],
+     "items": [
+      {
+       "t": "single",
+       "stem": "下列哪一项不是合法的变量名？",
+       "opts": [
+        "_score",
+        "score_2",
+        "2score",
+        "Score"
+       ],
+       "a": 2,
+       "ex": "不能以数字开头。下划线开头是合法的。"
+      },
+      {
+       "t": "single",
+       "stem": "print(\"python\".title()) 输出？",
+       "opts": [
+        "python",
+        "Python",
+        "PYTHON",
+        "报错"
+       ],
+       "a": 1,
+       "ex": "单个单词，title 把首字母大写 → Python。"
+      },
+      {
+       "t": "single",
+       "stem": "执行 message = \"A\" 后立刻 print(message)，再执行 message = \"B\"，此时 message 的值是？",
+       "opts": [
+        "A",
+        "B",
+        "AB",
+        "空"
+       ],
+       "a": 1,
+       "ex": "变量始终记录最新赋的值。"
+      },
+      {
+       "t": "single",
+       "stem": "下列哪个表达式的结果是字符串？",
+       "opts": [
+        "3 + 2",
+        "f\"{3+2}\"",
+        "3 ** 2",
+        "10 / 2"
+       ],
+       "a": 1,
+       "ex": "f 字符串的结果一定是字符串，这里会得到 \"5\"。"
+      },
+      {
+       "t": "single",
+       "stem": "要把 \"  Hello  \" 变成 \"Hello\"，并且让变量本身也变干净，应该？",
+       "opts": [
+        "print(s.strip())",
+        "s = s.strip()",
+        "s.strip()",
+        "s = strip(s)"
+       ],
+       "a": 1,
+       "ex": "必须把返回值重新赋给变量。"
+      },
+      {
+       "t": "single",
+       "stem": "下面哪一行会导致 SyntaxError？",
+       "opts": [
+        "print(\"don't stop\")",
+        "print('don\\'t stop')",
+        "print('don't stop')",
+        "print(f\"{'x'}\")"
+       ],
+       "a": 2,
+       "ex": "第三行外层单引号里出现撇号，字符串提前结束。"
+      },
+      {
+       "t": "single",
+       "stem": "10 / 4 的结果是？",
+       "opts": [
+        "2",
+        "2.5",
+        "2.0",
+        "2.25"
+       ],
+       "a": 1,
+       "ex": "10/4 = 2.5，浮点。"
+      },
+      {
+       "t": "single",
+       "stem": "语句 x, y = 1, 2 执行后，x 和 y 分别是？",
+       "opts": [
+        "x=1,y=2",
+        "x=2,y=1",
+        "x=1,y=1",
+        "报错"
+       ],
+       "a": 0,
+       "ex": "按顺序一一对应。"
+      },
+      {
+       "t": "single",
+       "stem": "下面哪个是注释？",
+       "opts": [
+        "print(\"# 你好\")",
+        "# 你好",
+        "\"# 你好\"",
+        "f\"# 你好\""
+       ],
+       "a": 1,
+       "ex": "只有行首（或代码后）的 # 才是注释；引号里的 # 是字符串内容。"
+      },
+      {
+       "t": "single",
+       "stem": "程序报 “NameError: name 'x' is not defined”，说明？",
+       "opts": [
+        "x 的值类型不对",
+        "x 没有赋值就被使用，或名字拼错",
+        "x 是保留字",
+        "Python 没安装"
+       ],
+       "a": 1,
+       "ex": "名称错误只有两种常见原因：未赋值、拼错。"
+      },
+      {
+       "t": "judge",
+       "stem": "f\"{2+3}\" 的输出是 5，但它的类型是字符串。",
+       "a": true,
+       "ex": "f 字符串永远返回字符串，屏幕上看起来是 5，类型是 str。"
+      },
+      {
+       "t": "judge",
+       "stem": "变量名 student_name 和 StudentName 是同一个变量。",
+       "a": false,
+       "ex": "Python 区分大小写。"
+      },
+      {
+       "t": "judge",
+       "stem": "print 既是函数名，也可以拿来当变量名，只要不调用它。",
+       "a": false,
+       "ex": "教材明确要求不要用函数名/关键字当变量名，这会覆盖内置函数，后患无穷。"
+      },
+      {
+       "t": "judge",
+       "stem": "\"3.14\" 是字符串，3.14 是浮点数。",
+       "a": true,
+       "ex": "带引号就是字符串，不能直接参与数学运算。"
+      },
+      {
+       "t": "fill",
+       "q": "print(\"Languages:\\n\\tPython\") 会输出 {} 行。",
+       "a": [
+        "2|两"
+       ],
+       "ex": "\\n 分成 Languages 和下一行；\\t 只是缩进，不额外换行。"
+      },
+      {
+       "t": "fill",
+       "q": "message = \"Hello\"；print(message.lower()) 输出：{}",
+       "a": [
+        "hello"
+       ],
+       "ex": "lower 转小写。"
+      },
+      {
+       "t": "fill",
+       "q": "\"  abc  \".strip() 的结果是：{}",
+       "a": [
+        "abc"
+       ],
+       "ex": "两端空白删除。"
+      },
+      {
+       "t": "fill",
+       "q": "2 + 3 * 4 ** 2 的结果是：{}",
+       "a": [
+        "50"
+       ],
+       "ex": "先乘方 4**2=16，再乘 3*16=48，再加 2 得 50。"
+      },
+      {
+       "t": "fill",
+       "q": "f\"{1 + 1}\" 的结果是字符串 {}。",
+       "a": [
+        "2"
+       ],
+       "ex": "花括号里先算 1+1=2，再转成字符串 \"2\"。"
+      },
+      {
+       "t": "fill",
+       "q": "在 Python 中，一段以 # 开头的文字叫{}。",
+       "a": [
+        "注释|comment"
+       ],
+       "ex": "注释（comment），解释器会忽略。"
+      }
+     ],
+     "no": "D"
+    }
+   ]
+  }
+ ]
 };
 
-</script>
-<script>
 /* ================= 状态 ================= */
-const KEY = "tnv.python.v1";
+const KEY = "tnv.python.v2";
 let S = load();
 
 function load(){
@@ -1057,7 +3394,7 @@ function renderSide(){
       const g=S.graded[l.id];
       const dot = g ? ((g.right/(g.total||1))>=0.8?"g":"y") : "";
       return `<button class="nav-btn ${S.lesson===l.id?"on":""}" data-lid="${l.id}">
-        <span class="idx">${l.idx||i+1}</span><span>${esc(l.title)}</span><span class="dot ${dot}"></span>
+        <span class="idx">${esc(l.no||l.idx||i+1)}</span><span>${esc(l.title)}</span><span class="dot ${dot}"></span>
       </button>`;
     }).join("");
     return `<div class="nav-group"><div class="side-lbl">${esc(u.name)}</div>${btns}</div>`;
@@ -1112,7 +3449,7 @@ function renderItem(l, it, qi){
   }
   return `<div class="q" data-qi="${qi}" data-lid="${l.id}">
     <span class="no">${qi+1}</span>
-    <span class="tag">${tag}</span>${it.t==="fill"?"":`<span class="stem">${esc(it.stem).replace(/\n/g,"<br>")}</span>`}
+    <span class="tag">${tag}</span>${(it.t==="fill"||it.t==="code")?"":`<span class="stem">${esc(it.stem).replace(/\n/g,"<br>")}</span>`}
     ${body}
     ${it.ex?`<div class="expl" data-ex="${qi}"><b>解析：</b>${esc(it.ex)}</div>`:""}
   </div>`;
@@ -1146,7 +3483,7 @@ function renderLesson(){
   main.innerHTML = `
   <div class="paper">
     <div class="kicker">${esc(u.name)}</div>
-    <h1>${esc(l.title)}</h1>
+    <h1>${l.no?`<span style="color:var(--ink3);font-weight:600">${esc(l.no)}</span> `:""}${esc(l.title)}</h1>
     <p class="sub">${esc(l.sub||"")}</p>
 
     <h2>知识点</h2>
